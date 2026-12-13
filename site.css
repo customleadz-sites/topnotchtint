@@ -558,3 +558,5 @@ form.qform { background: linear-gradient(160deg, #2b2c30 0, #232427 60%); border
   .hero-copy .eyebrow { font-size: clamp(9px, 2.75vw, 11.5px); letter-spacing: .2em; white-space: nowrap; gap: 0; }
   .hero-copy .eyebrow::before { display: none; }
 }
+/* phones: "Chico, CA" in the page headline is red */
+@media (max-width: 900px) { .hero-copy h1 b, .shero h1 b { color: #e4303f; } }
