@@ -606,3 +606,5 @@ form.qform { background: linear-gradient(160deg, #2b2c30 0, #232427 60%); border
   .ptile .n em { display: block; margin-top: 6px; font-family: Figtree, sans-serif; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #ff3d4d; }
   .ptile:active .n em { color: #fff; }
 }
+/* our work grid: fill the holes a wide photo would leave */
+.grid.g3 { grid-auto-flow: dense; }
