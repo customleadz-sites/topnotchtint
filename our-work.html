@@ -34,7 +34,7 @@
 <script>
   renderChrome('work');
   document.getElementById('workgrid').innerHTML = WORK.map(function (w) {
-    return '<figure' + (w.wide ? ' class="wide"' : '') + '><img src="' + w.img + '" alt="' + w.alt + '" loading="lazy"><figcaption>' + w.cap + '</figcaption></figure>';
+    return '<figure' + (w.wide ? ' class="wide"' : '') + '><img src="' + w.img + '" alt="' + w.alt + '" loading="lazy"></figure>';
   }).join('');
   initPage();
 </script>
