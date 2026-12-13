@@ -1,0 +1,73 @@
+# Design preview — Top Notch Mobile Detailing
+
+Two looks for Brandon to pick from. NOT the real site. Local only, not pushed.
+Preview: double-click `Preview Site.command` (http://127.0.0.1:8793).
+
+- `index.html` — the chooser. `a.html` = Look A (calm, full photo fading into matte grey,
+  Unbounded + Figtree). `b.html` = Look B (sporty, cut-out car on grey, slanted shapes,
+  Kanit + Albert Sans). Each page = hero + services slider.
+- `shared.js` — the service card list (order, names, one-liners, photos) and the slider arrows.
+  Both looks read it, so change a service once here.
+
+## Photos
+- **Hero car is a STAND-IN**: matte grey Mercedes-AMG GT R from Wikimedia Commons
+  (photo by Mr.choppers, CC BY-SA 3.0). `img/hero-photo.jpg` = full photo (Look A),
+  `img/hero-car.webp` = background removed (Look B). Kennedy will pick/buy the real one.
+- Service cards use Brandon's own 4 photos (Ferrari, Range Rover, Beechcraft) cropped.
+  The two "coming soon" cards use crops of the stand-in car.
+- **No photo yet: Interior Detail, Boat Detailing** (shown as "Photo coming" slots).
+  Kennedy is pulling more from Brandon's Facebook.
+
+## Deliberately left out
+- No prices on the cards: Brandon's form gave two prices for interior and ceramic.
+
+## Round 2 (2026-12-09, after Kennedy's first review)
+- Look A: new stand-in photo `img/hero-a.jpg` (matte black Mercedes C63 Black Series on a grey street). No tint at the top, only the bottom fades into the page grey. No logo in the menu.
+- Look B: no cut-out car any more. The whole photo `img/hero-b.jpg` (matte black Lexus LFA) sits in a slanted panel on the right. "TOP NOTCH" outline runs across the ground in front of the car. Three bars removed everywhere except the big set at the bottom of the services section.
+- Stand-in photo credits (Wikimedia Commons, reference only, to be replaced with a bought photo):
+  - hero-a.jpg: "Black series Matte black" by Ben from London, CC BY-SA 2.0
+  - hero-b.jpg: "Lexus LFA Matte Black 01" by robpoetsch, CC BY 2.0
+- `hero-photo.jpg` and `hero-car.webp` are the round 1 photos, no longer used.
+
+## Round 3 (2026-12-09)
+- Look A: the hero is now exactly one screen tall, bottom fade and facts row included. New stand-in photo `img/hero-a2.jpg`: "Wrapped Porsche 918 Spyder" by Axion23, CC BY 2.0 (Wikimedia Commons, reference only). The color is turned down and the photo darkened so the white menu reads on the sky. `hero-a.jpg` is no longer used.
+- Both looks: page grey made darker (A `#202124`, B `#2a2b2e` over `#19191b`).
+
+## Round 4 (2026-12-10)
+- New page `a1.html` = Look A.1: the same as Look A, only the hero photo changes to one that could pass as a finished job (`img/hero-b.jpg`, the matte black Lexus in a parking lot, also used in Look B). The switch pill and the chooser page now list A, A.1 and B.
+- Free photo libraries had nothing better that looks like a real job. Brandon's own Ferrari photo is a real job but is a tall phone photo, so it does not fit this wide hero.
+- Later on 2026-12-10: Look A.1 now uses Kennedy's own pick, `img/hero-a1.jpg` (copied from `assets/photos/new ideas/hero a.1.png`, a wide version of Brandon's black Ferrari job photo). `hero-b.jpg` is back to Look B only.
+- Look A.1 also got the hazy, low-color photo treatment from Look A, and a solid matte grey menu bar above the photo (the house behind the car is too busy for a see-through menu). Look A keeps its see-through menu.
+
+## Round 5 (2026-12-10) — Look A.1 only
+- Kennedy's own photos are now in every real service card (files `img/svc-*2.jpg`, `svc-interior.jpg`, `svc-boat.jpg`; originals in `assets/photos/new ideas/`). PPF and Window Tint still use stock crops.
+- Thin top bar, solid header that fades into the photo, text name on the left, selected link in red, "Every photo is our own work" note in the hero.
+- Pricing section under services: slanted light and dark bands behind one floating card; tabs switch between the five packages (list, "starting at" price, photo, Get a Quote). Prices follow Brandon's question 8 list; Ceramic ($699 vs $549) and Interior ($199 vs $200) carry a red asterisk and a preview note. Boats and aircraft are call for pricing and are not in the tabs.
+- `fb-cover.html` renders the Facebook cover saved in `assets/social/`.
+
+## 2026-12-10 (after the review call)
+- Look A and Look B deleted on Kennedy's word (Brandon picked Look A.1). `a1.html` is the only look; `index.html` forwards to it; the look switcher pill is gone. Old hero images for A and B are still in `img/`, unused.
+- Fix: the page stopped scrolling when the cursor was over the service cards. On mouse and trackpad devices the card row no longer scrolls by itself (arrows and sideways swipes move it); phones still swipe it natively.
+
+## 2026-12-11 — full home page (`a1.html`)
+Sections in order: hero, services slider (Window Tint first, no numbers, PPF the only "coming soon"), Why Top Notch, window tint feature, pricing card (7 tabs: tint and boats/aircraft say "Call for pricing"), recent work grid, Google reviews, service area, questions, quote form, footer with the CustomLeadz credit line. Phone menu button added.
+- Plates and tail numbers blurred in `img/svc-ceramic2 / exterior2 / wax2 / aircraft2 / boat` (originals untouched in `assets/photos/new ideas/`).
+- Reviews: 3 real ones copied word for word from his Google listing (5.0, 14 reviews, checked 2026-12-11).
+- Still stand-ins / to confirm: no tint photo (striped "photo coming" slots), no shop address, form is not connected, privacy link goes nowhere, nav links are on-page anchors, "Why Top Notch" copy is ours for Brandon to approve, "motorcycles" comes from a review (Harley).
+
+## 2026-12-12: services page + first service page
+- Styles moved out of `a1.html` into `site.css`; the top bar, menu and footer are now built by `renderChrome()` in `shared.js` so all pages share them. `initPage()` runs the phone menu, reveals and the form stub.
+- `services.html`: every service card in a 3 by 3 grid (2 across on phones), no slider. Menu "Services" goes here.
+- Menu: Services has a dropdown listing every service (hover on desktop, a + button inside the phone menu).
+- `full-detail.html`: the FIRST service page design, for Kennedy to critique before the others are built. Only Full Detail has a page; other cards and dropdown links point at the home pricing card / services page for now (`href` in `SERVICES`).
+- `pricing.html`: the home page pricing card on its own page; menu "Pricing" goes here. The card code (`PACKAGES`, `initPricing()`) now lives in `shared.js` and is used by both pages. `pricing#ceramic` (tint, full, interior, exterior, wax, boats-aircraft) opens on that tab; service cards without their own page link to their tab.
+- Logo (Three Bars, picked 2026-12-12) is on the site: `img/logo.svg` is a see-through, cropped copy of `logo-ideas/final/top-notch-logo-on-dark.svg` (menu + footer, set in `renderChrome()`); `img/favicon.svg` is the three bars icon. Facebook cover re-rendered with the logo and "Tint and mobile detailing".
+- The menu button and the pricing card button are now the phone number (Kennedy: the phone is the main call to action).
+- `reviews.html`: 11 Google reviews, small cards four across (`REVIEWS` in `shared.js`, copied from Kennedy's screenshots in `assets/photos/reviews/`; Layne Friesen's left off on his word). Menu "Reviews" goes here.
+- Home page service area redone: town list beside a small map drawn in the page (town positions approximate). Desktop services dropdown is three centered columns; menu links turn red on hover.
+- Copy rule from Kennedy: do not explain that tint is "not mobile" / "not in your driveway".
+- `our-work.html` (photo grid from `WORK` in `shared.js`, three across) and `service-area.html` (the home page area block via `renderArea()`); menu links go to them. Every menu item now has its own page.
+- 2026-12-12 blur rule from Kennedy: blur ONLY the plate number / tail number, as small as possible; keep the state name and stickers showing. The five site photos (ceramic, exterior, wax, aircraft, boat) were re-made this way from the untouched originals in `assets/photos/facebook/site-*`. 52 more job photos from his Facebook are in that folder (not on the site yet, not blurred).
+- Service page hero photo (2026-12-12): `.shot-wrap` holds the photo, the vertical line (`.vert`) and the "Every photo is our own work" line; both text lines end at the photo's bottom right corner. Every service page keeps this corner; set the photo shape per page with `style="--ar: W / H"` on `.shot` (Full Detail uses 4 / 4.15).
+- Service page hero on laptop: the photo is sized by the text column (top level with the breadcrumb line, bottom line level with the buttons), so `--ar` on `.shot` only shapes the photo on phones (`--ar-phone`). Rule from Kennedy: the photo never sits higher than the "Services / ..." line.
+- 2026-12-12: ALL service pages built from the Full Detail design: `window-tint`, `ceramic-coating`, `interior-detail`, `exterior-detail`, `wash-and-wax`, `aircraft-detailing`, `boat-detailing`, and a short `paint-protection-film` (coming soon). Made once by `tools/build-service-pages.py`; edit the HTML directly from here on. Every service card, dropdown link and footer link now goes to its own page. Work photos on these pages are web copies of the blurred Facebook photos (`img/work-*.jpg`). Written by Claude, for Brandon to approve: the "How it works" steps, the aircraft and boat page wording, and the tint page (no film, warranty, address or tint photo received yet). It is not known which service each "Recent jobs" photo was, so those sections do not name one.

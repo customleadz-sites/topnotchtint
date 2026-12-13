@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pricing — Top Notch Tint &amp; Detailing (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+
+<main>
+  <section class="pricing" id="pricing" style="padding-top:clamp(44px,6vw,90px)">
+    <div class="pricing-in">
+      <span class="eyebrow">Pricing</span>
+      <h1 class="display" style="font-size:clamp(30px,4vw,56px);margin:16px 0 30px">Packages and Prices</h1>
+      <div class="tabs" role="tablist" aria-label="Packages" id="ptabs"></div>
+      <div class="pcard" id="pcard" role="tabpanel"></div>
+    </div>
+  </section>
+</main>
+<div id="chrome-foot"></div>
+<script src="shared.js"></script>
+<script>
+  renderChrome('pricing');
+  initPricing();
+  initPage();
+</script>
+</body>
+</html>

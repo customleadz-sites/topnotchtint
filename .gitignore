@@ -1,0 +1,18 @@
+.DS_Store
+.vercel
+__pycache__/
+Preview Site.command
+fb-cover.html
+# unused stand-in photos from the early looks (stock, never publish)
+img/hero-a.jpg
+img/hero-a2.jpg
+img/hero-b.jpg
+img/hero-car.webp
+img/hero-photo.jpg
+img/svc-aircraft.jpg
+img/svc-ceramic.jpg
+img/svc-exterior.jpg
+img/svc-full.jpg
+img/svc-ppf.jpg
+img/svc-tint.jpg
+img/svc-wax.jpg

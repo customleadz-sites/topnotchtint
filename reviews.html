@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Reviews — Top Notch Tint &amp; Detailing (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+
+<main>
+  <section class="pagehead">
+    <div class="wrap rev-head" style="margin-bottom:0">
+      <div>
+        <span class="eyebrow">Reviews</span>
+        <h1 class="display">Reviews</h1>
+        <div class="score"><b>5.0</b><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><span>14 reviews on Google</span></div></div>
+      </div>
+      <a class="btn btn-ghost" href="https://maps.app.goo.gl/XoSMFdUsTJ5Dq4W46" target="_blank" rel="noopener">Read them on Google</a>
+    </div>
+  </section>
+  <div class="revwall" id="revwall"></div>
+</main>
+<div id="chrome-foot"></div>
+<script src="shared.js"></script>
+<script>
+  renderChrome('reviews');
+  document.getElementById('revwall').innerHTML = REVIEWS.map(function (r) {
+    return '<article class="rev"><div class="stars" aria-hidden="true">★★★★★</div><p>' + r.text + '</p><footer>' + r.name + '<small>Google review</small></footer></article>';
+  }).join('');
+  initPage();
+</script>
+</body>
+</html>

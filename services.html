@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Services — Top Notch Tint &amp; Detailing (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+
+<main>
+  <section class="pagehead">
+    <div class="wrap">
+      <span class="eyebrow">Services</span>
+      <h1 class="display">Tint and Detailing Services in <b>Chico, CA</b></h1>
+      <p>Window tint at our shop. Detailing at your place, for cars, trucks, boats and aircraft.</p>
+    </div>
+  </section>
+  <div class="svc-grid" id="grid"></div>
+  <section class="callstrip">
+    <div class="wrap">
+      <h2 class="display">Not sure which one you need?</h2>
+      <div class="cta"><a class="btn btn-red" href="a1#quote">Get a Quote</a><a class="btn btn-ghost" href="tel:+15304291225">Call (530) 429-1225</a></div>
+    </div>
+  </section>
+</main>
+<div id="chrome-foot"></div>
+<script src="shared.js"></script>
+<script>
+  renderChrome('services');
+  document.getElementById('grid').innerHTML = SERVICES.map(cardHTML).join('');
+  initPage();
+</script>
+</body>
+</html>

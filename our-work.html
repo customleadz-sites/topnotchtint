@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Our Work — Top Notch Tint &amp; Detailing (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="chrome-top"></div>
+
+<main>
+  <section class="pagehead">
+    <div class="wrap work-head" style="margin-bottom:0">
+      <div><span class="eyebrow">Our work</span><h1 class="display">Our Work</h1></div>
+      <p>* Every photo is our own work</p>
+    </div>
+  </section>
+  <div class="grid g3" id="workgrid"></div>
+  <section class="callstrip">
+    <div class="wrap">
+      <h2 class="display">(530) 429-1225</h2>
+      <div class="cta"><a class="btn btn-red" href="tel:+15304291225">Call</a><a class="btn btn-ghost" href="sms:+15304291225">Text</a><a class="btn btn-ghost" href="a1#quote">Get a Quote</a></div>
+    </div>
+  </section>
+</main>
+<div id="chrome-foot"></div>
+<script src="shared.js"></script>
+<script>
+  renderChrome('work');
+  document.getElementById('workgrid').innerHTML = WORK.map(function (w) {
+    return '<figure' + (w.wide ? ' class="wide"' : '') + '><img src="' + w.img + '" alt="' + w.alt + '" loading="lazy"><figcaption>' + w.cap + '</figcaption></figure>';
+  }).join('');
+  initPage();
+</script>
+</body>
+</html>
