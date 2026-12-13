@@ -141,6 +141,15 @@ window.initPricing = function () {
         '<a class="btn btn-red" href="tel:+15304291225">Call (530) 429-1225</a>' + '<p class="fine">' + p.fine + '</p></div>';
       card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
     }
+    // Phones: no tabs and no long card. A grid of price boxes, each one opens that service's own page.
+    var tiles = [['Window Tint', '', 'window-tint'], ['Ceramic Coating', '$699', 'ceramic-coating'], ['Full Detail', '$299', 'full-detail'], ['Interior Detail', '$199', 'interior-detail'],
+                 ['Exterior Detail', '$149', 'exterior-detail'], ['Wash & Wax', '$199', 'wash-and-wax'], ['Aircraft Detailing', '', 'aircraft-detailing'], ['Boat Detailing', '', 'boat-detailing']];
+    var list = document.createElement('div'); list.className = 'plist';
+    list.innerHTML = tiles.map(function (t) {
+      return '<a class="ptile" href="' + t[2] + '"><span class="n">' + t[0].replace('&', '&amp;') + '</span>' +
+        (t[1] ? '<small>Starting at</small><b>' + t[1] + '</b>' : '<small>Pricing</small><b class="call">Call for pricing</b>') + '<i>See details</i></a>';
+    }).join('');
+    card.parentNode.insertBefore(list, tabs);
     tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(+b.dataset.i); });
     var start = slugs.indexOf(location.hash.slice(1));
     show(start < 0 ? 2 : start);
