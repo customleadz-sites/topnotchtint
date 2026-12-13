@@ -53,7 +53,7 @@ window.renderChrome = function (current) {
   // dropdown order = three columns read top to bottom: tint / ceramic / film, then full / interior / exterior, then wash / aircraft / boat
   var subOrder = ['Window Tint', 'Ceramic Coating', 'Paint Protection Film', 'Full Detail', 'Interior Detail', 'Exterior Detail', 'Wash & Wax', 'Aircraft Detailing', 'Boat Detailing'];
   var sub = subOrder.map(function (n) { return window.SERVICES.filter(function (s) { return s.name === n; })[0]; }).map(function (s) { return '<a href="' + (s.href || 'services') + '">' + s.name + '</a>'; }).join('');
-  document.getElementById('chrome-top').outerHTML =
+  document.getElementById('chrome-top').innerHTML =
     '<div class="topbar"><div><span>Chico, CA and nearby</span><span class="tb-hours">Mon to Fri, 8 am to 4 pm</span><span class="tb-ins">Insured</span></div>' +
     '<a href="tel:+15304291225">Call or text (530) 429-1225</a></div>' +
     '<header class="menu"><a class="brand" href="a1"><img src="img/logo.svg" alt="Top Notch Tint &amp; Detailing" width="464" height="212"></a>' +
@@ -70,7 +70,7 @@ window.renderChrome = function (current) {
     '<div><h4>Services</h4><ul>' + window.SERVICES.filter(function (s) { return !s.soon; }).map(function (s) { return '<li><a href="' + (s.href || 'services') + '">' + s.name + '</a></li>'; }).join('') + '</ul></div>' +
     '<div><h4>Contact</h4><ul><li><a href="tel:+15304291225">(530) 429-1225</a></li><li><a href="sms:+15304291225">Text us</a></li><li><a href="mailto:topnotchdetailing2024@gmail.com">Email us</a></li><li><a href="a1#quote">Get a quote</a></li></ul></div>' +
     '<div><h4>Hours</h4><ul><li>Monday to Friday</li><li>8 am to 4 pm</li><li>Chico, CA</li></ul></div></div>' +
-    '<div class="foot-base"><span>© 2026 Top Notch Tint &amp; Detailing</span><a href="#">Privacy Policy</a></div>' +
+    '<div class="foot-base"><span>© 2026 Top Notch Tint &amp; Detailing</span><a href="privacy">Privacy Policy</a></div>' +
     '<div class="cl-credit">Website built and managed by <a href="https://www.customleadz.com" target="_blank" rel="noopener">www.customleadz.com</a></div></footer>';
 };
 
@@ -81,6 +81,15 @@ window.initPage = function () {
   var hs = m.querySelector('.has-sub'), st = m.querySelector('.sub-toggle');
   st.addEventListener('click', function () { var o = hs.classList.toggle('open'); st.setAttribute('aria-expanded', o); });
   m.querySelector('nav').addEventListener('click', function (e) { if (e.target.tagName === 'A') { m.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); } });
+  // Both header bars slide away when scrolling down and come back as soon as the visitor scrolls up.
+  var ct = document.getElementById('chrome-top'), ly = window.pageYOffset;
+  window.addEventListener('scroll', function () {
+    var y = window.pageYOffset;
+    if (m.classList.contains('open')) { ly = y; return; }
+    if (y > ly + 6 && y > 160) ct.classList.add('hide');
+    else if (y < ly - 6 || y < 160) ct.classList.remove('hide');
+    ly = y;
+  }, { passive: true });
   var els = document.querySelectorAll('.rv');
   if (!('IntersectionObserver' in window)) { [].forEach.call(els, function (e) { e.classList.add('in'); }); }
   else {
