@@ -146,7 +146,7 @@ window.initPricing = function () {
                  ['Exterior Detail', '$149', 'exterior-detail'], ['Wash & Wax', '$199', 'wash-and-wax'], ['Aircraft Detailing', '', 'aircraft-detailing'], ['Boat Detailing', '', 'boat-detailing']];
     var list = document.createElement('div'); list.className = 'plist';
     list.innerHTML = tiles.map(function (t) {
-      return '<a class="ptile" href="' + t[2] + '"><span class="n">' + t[0].replace('&', '&amp;') + '</span>' +
+      return '<a class="ptile" href="' + t[2] + '"><span class="n">' + t[0].replace('&', '&amp;') + '<em>Tap to see service</em></span>' +
         (t[1] ? '<small>Starting at</small><b>' + t[1] + '</b>' : '<small>Pricing</small><b class="call">Call for pricing</b>') + '<i>See details</i></a>';
     }).join('');
     card.parentNode.insertBefore(list, tabs);

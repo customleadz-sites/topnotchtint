@@ -596,3 +596,13 @@ form.qform { background: linear-gradient(160deg, #2b2c30 0, #232427 60%); border
   .ptile:active { background: var(--red); }
   .ptile:active b.call { color: #fff; }
 }
+
+/* phone price bars: soft shadow so they stand off the background stripes, and a red "tap" line under each name */
+.ptile .n em { display: none; }
+@media (max-width: 900px) {
+  .ptile { position: relative; isolation: isolate; background: none; clip-path: none; min-height: 74px; filter: drop-shadow(0 8px 12px rgba(0,0,0,.5)); }
+  .ptile::before { display: block; content: ""; position: absolute; inset: 0; left: 0; top: 0; width: auto; height: auto; z-index: -1; background: linear-gradient(100deg, #37383d 0, #2c2d31 70%); clip-path: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%); }
+  .ptile:active { background: none; } .ptile:active::before { background: var(--red); }
+  .ptile .n em { display: block; margin-top: 6px; font-family: Figtree, sans-serif; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #ff3d4d; }
+  .ptile:active .n em { color: #fff; }
+}
