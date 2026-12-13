@@ -578,3 +578,9 @@ form.qform { background: linear-gradient(160deg, #2b2c30 0, #232427 60%); border
   .ptile b.call { font-size: 15px; font-weight: 400; line-height: 1.3; padding: 8px 0 4px; }
   .ptile i { margin-top: auto; padding-top: 10px; font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #ff3d4d; }
 }
+/* phone price boxes: stronger service names, plus the short red bar the rest of the site uses */
+@media (max-width: 900px) {
+  .ptile { position: relative; padding-top: 22px; }
+  .ptile::before { content: ""; position: absolute; left: 14px; top: 0; width: 34px; height: 3px; background: var(--red); }
+  .ptile .n { font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px; letter-spacing: .04em; text-transform: none; color: #fff; line-height: 1.3; min-height: 2.6em; }
+}
