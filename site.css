@@ -560,3 +560,8 @@ form.qform { background: linear-gradient(160deg, #2b2c30 0, #232427 60%); border
 }
 /* phones: "Chico, CA" in the page headline is red */
 @media (max-width: 900px) { .hero-copy h1 b, .shero h1 b, .pagehead h1 b { color: #e4303f; } }
+/* phones: home headline one step bolder, with a tighter dark shadow so the thin letters hold up over the photo */
+@media (max-width: 900px) {
+  .hero-copy h1 { font-weight: 400; text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 2px 22px rgba(0,0,0,.7); }
+  .hero-copy p { text-shadow: 0 1px 3px rgba(0,0,0,.6), 0 2px 18px rgba(0,0,0,.7); }
+}
