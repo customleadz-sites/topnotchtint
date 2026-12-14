@@ -54,21 +54,21 @@ window.renderChrome = function (current) {
   var subOrder = ['Window Tint', 'Ceramic Coating', 'Paint Protection Film', 'Full Detail', 'Interior Detail', 'Exterior Detail', 'Wash & Wax', 'Aircraft Detailing', 'Boat Detailing'];
   var sub = subOrder.map(function (n) { return window.SERVICES.filter(function (s) { return s.name === n; })[0]; }).map(function (s) { return '<a href="' + (s.href || 'services') + '">' + s.name + '</a>'; }).join('');
   document.getElementById('chrome-top').innerHTML =
-    '<div class="topbar"><div><span>Chico, CA and nearby</span><span class="tb-hours">Mon to Fri, 8 am to 4 pm</span><span class="tb-ins">Insured</span></div>' +
-    '<a href="tel:+15304291225">Call or text (530) 429-1225</a></div>' +
+    '<div class="topbar"><div><span>Chico, CA and nearby</span><span class="tb-hours">Mon to Fri, 8 am to 4 pm</span><span class="tb-ins">Licensed and Insured</span></div>' +
+    '<a href="tel:+15305200070">Call or text (530) 520-0070</a></div>' +
     '<header class="menu"><a class="brand" href="a1"><img src="img/logo.svg" alt="Top Notch Tint &amp; Detailing" width="464" height="212"></a>' +
     '<nav aria-label="Main"><a href="a1"' + cur('home') + '>Home</a>' +
     '<div class="has-sub"><a href="services"' + cur('services') + '>Services</a>' +
     '<button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show all services">+</button>' +
     '<div class="sub">' + sub + '<a class="all" href="services">All services</a></div></div>' +
     '<a href="pricing"' + cur('pricing') + '>Pricing</a><a href="our-work"' + cur('work') + '>Our Work</a><a href="reviews"' + cur('reviews') + '>Reviews</a><a href="service-area"' + cur('area') + '>Service Area</a></nav>' +
-    '<a class="btn btn-red" href="tel:+15304291225">Call (530) 429-1225</a>' +
+    '<a class="btn btn-red" href="tel:+15305200070">Call (530) 520-0070</a>' +
     '<button class="toggle" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button></header>';
   document.getElementById('chrome-foot').outerHTML =
     '<footer class="foot"><div class="wrap"><div><a class="brand" href="a1"><img src="img/logo.svg" alt="Top Notch Tint &amp; Detailing" width="464" height="212"></a>' +
-    '<p class="blurb">Window tint and mobile detailing in Chico, CA and the towns around it. Insured.</p></div>' +
+    '<p class="blurb">Window tint and mobile detailing in Chico, CA and the towns around it. Licensed and insured.</p></div>' +
     '<div><h4>Services</h4><ul>' + window.SERVICES.filter(function (s) { return !s.soon; }).map(function (s) { return '<li><a href="' + (s.href || 'services') + '">' + s.name + '</a></li>'; }).join('') + '</ul></div>' +
-    '<div><h4>Contact</h4><ul><li><a href="tel:+15304291225">(530) 429-1225</a></li><li><a href="sms:+15304291225">Text us</a></li><li><a href="mailto:topnotchdetailing2024@gmail.com">Email us</a></li><li><a href="a1#quote">Get a quote</a></li></ul></div>' +
+    '<div><h4>Contact</h4><ul><li><a href="tel:+15305200070">(530) 520-0070</a></li><li><a href="sms:+15305200070">Text us</a></li><li><a href="mailto:topnotchdetailing2024@gmail.com">Email us</a></li><li><a href="a1#quote">Get a quote</a></li></ul></div>' +
     '<div><h4>Hours</h4><ul><li>Monday to Friday</li><li>8 am to 4 pm</li><li>Chico, CA</li></ul></div></div>' +
     '<div class="foot-base"><span>© 2026 Top Notch Tint &amp; Detailing</span><a href="privacy">Privacy Policy</a></div>' +
     '<div class="cl-credit">Website built and managed by <a href="https://www.customleadz.com" target="_blank" rel="noopener">www.customleadz.com</a></div></footer>';
@@ -147,7 +147,7 @@ window.initPricing = function () {
         }).join('') + '</div></div>' +
         '<div class="pside"><div class="price">' + (p.quote ? '<small>Pricing</small><b class="call">Call for pricing</b>' : '<small>Starting at</small><b>' + p.price + '</b>') + '</div>' +
         (p.img ? '<div class="pshot"><img src="' + p.img + '" alt=""></div>' : '<div class="pshot slot"><span>Photo coming</span></div>') +
-        '<a class="btn btn-red" href="tel:+15304291225">Call (530) 429-1225</a>' + '<p class="fine">' + p.fine + '</p></div>';
+        '<a class="btn btn-red" href="tel:+15305200070">Call (530) 520-0070</a>' + '<p class="fine">' + p.fine + '</p></div>';
       card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
     }
     // Phones: no tabs and no long card. A grid of price boxes, each one opens that service's own page.
@@ -182,7 +182,7 @@ window.REVIEWS = [
 
 // Service area block (town list + map). Used on the home page and the service area page.
 window.renderArea = function (tag, title) {
-  document.getElementById('area').innerHTML = "<div class=\"wrap area rv\">\n      <div>\n        <span class=\"eyebrow\">Service area</span>\n        <%TAG% class=\"display\">%TITLE%</%TAG%>\n        <p class=\"area-note\">Mobile detailing comes to you in these towns and the areas around them.</p>\n        <ul class=\"townlist\"><li class=\"home\">Chico</li><li>Durham</li><li>Paradise</li><li>Oroville</li><li>Hamilton City</li><li>Gridley</li><li>Willows</li><li>Colusa</li></ul>\n        <a class=\"btn btn-red\" href=\"tel:+15304291225\">Call (530) 429-1225</a>\n      </div>\n      <div class=\"areamap\">\n        <svg viewBox=\"0 0 600 640\" role=\"img\" aria-label=\"Map of the towns we serve around Chico, California\">\n          <g class=\"rings\"><circle cx=\"325\" cy=\"103\" r=\"110\"/><circle cx=\"325\" cy=\"103\" r=\"230\"/><circle cx=\"325\" cy=\"103\" r=\"350\"/><circle cx=\"325\" cy=\"103\" r=\"470\"/></g>\n          <g class=\"spokes\"><line x1=\"325\" y1=\"103\" x2=\"206\" y2=\"90\"/><line x1=\"325\" y1=\"103\" x2=\"471\" y2=\"76\"/><line x1=\"325\" y1=\"103\" x2=\"303\" y2=\"175\"/><line x1=\"325\" y1=\"103\" x2=\"83\" y2=\"283\"/><line x1=\"325\" y1=\"103\" x2=\"516\" y2=\"292\"/><line x1=\"325\" y1=\"103\" x2=\"423\" y2=\"424\"/><line x1=\"325\" y1=\"103\" x2=\"208\" y2=\"555\"/></g>\n          <g class=\"dots\"><circle cx=\"206\" cy=\"90\" r=\"5\"/><circle cx=\"471\" cy=\"76\" r=\"5\"/><circle cx=\"303\" cy=\"175\" r=\"5\"/><circle cx=\"83\" cy=\"283\" r=\"5\"/><circle cx=\"516\" cy=\"292\" r=\"5\"/><circle cx=\"423\" cy=\"424\" r=\"5\"/><circle cx=\"208\" cy=\"555\" r=\"5\"/></g>\n          <circle class=\"pulse\" cx=\"325\" cy=\"103\" r=\"16\"/><circle class=\"homedot\" cx=\"325\" cy=\"103\" r=\"8\"/>\n          <g class=\"labels\"><text x=\"325\" y=\"81\" text-anchor=\"middle\" class=\"home\">Chico</text><text x=\"190\" y=\"96\" text-anchor=\"end\">Hamilton City</text><text x=\"487\" y=\"82\" text-anchor=\"start\">Paradise</text><text x=\"287\" y=\"181\" text-anchor=\"end\">Durham</text><text x=\"77\" y=\"317\" text-anchor=\"start\">Willows</text><text x=\"524\" y=\"326\" text-anchor=\"end\">Oroville</text><text x=\"439\" y=\"430\" text-anchor=\"start\">Gridley</text><text x=\"224\" y=\"561\" text-anchor=\"start\">Colusa</text></g>\n        </svg>\n      </div>\n    </div>".replace(/%TAG%/g, tag).replace('%TITLE%', title);
+  document.getElementById('area').innerHTML = "<div class=\"wrap area rv\">\n      <div>\n        <span class=\"eyebrow\">Service area</span>\n        <%TAG% class=\"display\">%TITLE%</%TAG%>\n        <p class=\"area-note\">Mobile detailing comes to you in these towns and the areas around them.</p>\n        <ul class=\"townlist\"><li class=\"home\">Chico</li><li>Durham</li><li>Paradise</li><li>Oroville</li><li>Hamilton City</li><li>Gridley</li><li>Willows</li><li>Colusa</li></ul>\n        <a class=\"btn btn-red\" href=\"tel:+15305200070\">Call (530) 520-0070</a>\n      </div>\n      <div class=\"areamap\">\n        <svg viewBox=\"0 0 600 640\" role=\"img\" aria-label=\"Map of the towns we serve around Chico, California\">\n          <g class=\"rings\"><circle cx=\"325\" cy=\"103\" r=\"110\"/><circle cx=\"325\" cy=\"103\" r=\"230\"/><circle cx=\"325\" cy=\"103\" r=\"350\"/><circle cx=\"325\" cy=\"103\" r=\"470\"/></g>\n          <g class=\"spokes\"><line x1=\"325\" y1=\"103\" x2=\"206\" y2=\"90\"/><line x1=\"325\" y1=\"103\" x2=\"471\" y2=\"76\"/><line x1=\"325\" y1=\"103\" x2=\"303\" y2=\"175\"/><line x1=\"325\" y1=\"103\" x2=\"83\" y2=\"283\"/><line x1=\"325\" y1=\"103\" x2=\"516\" y2=\"292\"/><line x1=\"325\" y1=\"103\" x2=\"423\" y2=\"424\"/><line x1=\"325\" y1=\"103\" x2=\"208\" y2=\"555\"/></g>\n          <g class=\"dots\"><circle cx=\"206\" cy=\"90\" r=\"5\"/><circle cx=\"471\" cy=\"76\" r=\"5\"/><circle cx=\"303\" cy=\"175\" r=\"5\"/><circle cx=\"83\" cy=\"283\" r=\"5\"/><circle cx=\"516\" cy=\"292\" r=\"5\"/><circle cx=\"423\" cy=\"424\" r=\"5\"/><circle cx=\"208\" cy=\"555\" r=\"5\"/></g>\n          <circle class=\"pulse\" cx=\"325\" cy=\"103\" r=\"16\"/><circle class=\"homedot\" cx=\"325\" cy=\"103\" r=\"8\"/>\n          <g class=\"labels\"><text x=\"325\" y=\"81\" text-anchor=\"middle\" class=\"home\">Chico</text><text x=\"190\" y=\"96\" text-anchor=\"end\">Hamilton City</text><text x=\"487\" y=\"82\" text-anchor=\"start\">Paradise</text><text x=\"287\" y=\"181\" text-anchor=\"end\">Durham</text><text x=\"77\" y=\"317\" text-anchor=\"start\">Willows</text><text x=\"524\" y=\"326\" text-anchor=\"end\">Oroville</text><text x=\"439\" y=\"430\" text-anchor=\"start\">Gridley</text><text x=\"224\" y=\"561\" text-anchor=\"start\">Colusa</text></g>\n        </svg>\n      </div>\n    </div>".replace(/%TAG%/g, tag).replace('%TITLE%', title);
 };
 
 // Job photos for the Our Work page. Only Brandon's own photos; plates and tail numbers are already blurred in these files.
@@ -198,25 +198,20 @@ window.WORK = [
   { img: 'img/work-hotrod-side.jpg', alt: 'Black 1932 hot rod from the side', cap: 'Hot rod', wide: true },
   { img: 'img/work-moto-black.jpg', alt: 'Black Harley-Davidson after a detail', cap: 'Harley-Davidson' },
   { img: 'img/work-int-mercedes.jpg', alt: 'Clean white Mercedes interior', cap: 'Mercedes interior' },
-  { img: 'img/work-semi.jpg', alt: 'Dark blue semi truck after a detail', cap: 'Semi truck', wide: true },
   { img: 'img/work-trx.jpg', alt: 'Black RAM TRX after a detail', cap: 'RAM TRX' },
   { img: 'img/work-ferrari-rear.jpg', alt: 'Back of the black Ferrari', cap: 'Ferrari' },
-  { img: 'img/work-tractor.jpg', alt: 'John Deere tractor after a detail', cap: 'John Deere tractor', wide: true },
+  { img: 'img/work-semi2.jpg', alt: 'Dark blue semi truck after a detail', cap: 'Semi truck', wide: true },
   { img: 'img/work-jeep-white.jpg', alt: 'White lifted Jeep after a detail', cap: 'Jeep' },
   { img: 'img/work-int-rangerover.jpg', alt: 'Clean tan Range Rover interior', cap: 'Range Rover interior' },
   { img: 'img/work-plane-hangar.jpg', alt: 'Beechcraft in a hangar after a detail', cap: 'Aircraft', wide: true },
   { img: 'img/work-gmc-black.jpg', alt: 'Black GMC truck after a detail', cap: 'GMC' },
   { img: 'img/work-moto-grey.jpg', alt: 'Grey Harley-Davidson after a detail', cap: 'Harley-Davidson' },
-  { img: 'img/work-boat-red.jpg', alt: 'Red and white ski boat on its trailer', cap: 'Ski boat', wide: true },
   { img: 'img/work-superduty.jpg', alt: 'Silver Ford Super Duty after a detail', cap: 'Super Duty' },
-  { img: 'img/work-int-ram.jpg', alt: 'Clean RAM truck interior', cap: 'RAM interior' },
-  { img: 'img/work-tahoe.jpg', alt: 'Black Chevy Tahoe after a detail', cap: 'Tahoe', wide: true },
   { img: 'img/work-jeep.jpg', alt: 'Black Jeep Wrangler after a detail', cap: 'Jeep' },
   { img: 'img/work-rangerover-black.jpg', alt: 'Black Range Rover after a detail', cap: 'Range Rover' },
   { img: 'img/work-trailer-before.jpg', alt: 'Trailer floor before cleaning', cap: 'Before' },
   { img: 'img/work-trailer-after.jpg', alt: 'Trailer floor after cleaning', cap: 'After' },
   { img: 'img/work-gmc-white.jpg', alt: 'White GMC truck after a detail', cap: 'GMC' },
-  { img: 'img/work-ford-blue.jpg', alt: 'Blue Ford Super Duty after a detail', cap: 'Ford', wide: true },
   { img: 'img/work-mercedes-front.jpg', alt: 'White Mercedes after a detail', cap: 'Mercedes' },
   { img: 'img/work-airstream.jpg', alt: 'Airstream camper after a detail', cap: 'Airstream' },
   { img: 'img/work-horse-trailer.jpg', alt: 'Horse trailer after a detail', cap: 'Horse trailer', wide: true },

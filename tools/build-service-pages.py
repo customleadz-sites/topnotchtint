@@ -4,12 +4,12 @@ Run once from design-preview/:  python3 tools/build-service-pages.py
 After Kennedy starts editing the pages by hand, edit the HTML directly instead of re-running this."""
 import html
 E = html.escape
-PHONE = '<a class="btn btn-ghost" href="tel:+15304291225">Call (530) 429-1225</a>'
+PHONE = '<a class="btn btn-ghost" href="tel:+15305200070">Call (530) 520-0070</a>'
 MOBILE_FACTS = [('We come to you', 'your home or your work'), ('Our own water and power', 'all we need is a place to park'), ('Insured', 'your vehicle is covered'), ('Mon to Fri', '8 am to 4 pm')]
 STEP1 = ('Call, text or send the form', 'Tell us what you drive and what shape it is in. We give you a price and set a day, Monday to Friday.')
 STEP2 = ('We come to you', 'We pull up at your home or work with our own water and power. All we need is a place to park next to your vehicle.')
 Q_WATER = ('Do you need water or power at my place?', 'No. We bring our own water and power. All we need is a place to park next to your vehicle.')
-Q_BOOK = ('How do I book?', 'Call or text (530) 429-1225, or send the form below. We work Monday to Friday, 8 am to 4 pm.')
+Q_BOOK = ('How do I book?', 'Call or text (530) 520-0070, or send the form below. We work Monday to Friday, 8 am to 4 pm.')
 OTHERS = {
  'window-tint': ('Window Tint', 'Done at our shop.', 'Call for pricing'),
  'ceramic-coating': ('Ceramic Coating', 'Long-lasting paint protection and a deep gloss.', 'From $699'),
@@ -26,7 +26,7 @@ PAGES = [
   price=None, img='', alt='', vert='Window tint',
   facts=[('Done at our shop', 'call or text to set a time'), ('Cars, trucks and SUVs', 'call about anything else'), ('Priced by vehicle', 'call or text for yours'), ('Mon to Fri', '8 am to 4 pm')],
   steps=[('Call or text', 'Tell us what you drive and which windows you want tinted. We give you a price.'), ('Pick a day', 'We set a time, Monday to Friday, 8 am to 4 pm.'), ('Bring it to the shop', 'We tint it at our shop and call you when it is ready.')],
-  faq=[('How much does window tint cost?', 'Tint is priced by vehicle. Call or text (530) 429-1225 and we will give you a price.'), ('Where do you tint windows?', 'At our shop. Call or text and we will set a time.'), ('How do I book?', 'Call or text (530) 429-1225, or send the form below. We work Monday to Friday, 8 am to 4 pm.')],
+  faq=[('How much does window tint cost?', 'Tint is priced by vehicle. Call or text (530) 520-0070 and we will give you a price.'), ('Where do you tint windows?', 'At our shop. Call or text and we will set a time.'), ('How do I book?', 'Call or text (530) 520-0070, or send the form below. We work Monday to Friday, 8 am to 4 pm.')],
   others=['ceramic-coating', 'full-detail', 'exterior-detail', 'wash-and-wax'], book='Book window tint'),
  dict(slug='ceramic-coating', name='Ceramic Coating', eyebrow='Mobile detailing', select='Ceramic Coating',
   lead='Long-lasting paint protection and a deep, glossy finish. The coating is a durable layer over your paint that helps repel water, dirt and road grime, and makes your vehicle easier to keep clean.',
@@ -78,7 +78,7 @@ PAGES = [
   facts=[('Call for pricing', 'priced by the job'), ('Our own water and power', 'we bring what we need'), ('Insured', 'your aircraft is covered'), ('Mon to Fri', '8 am to 4 pm')],
   steps=[('Call or text', 'Tell us what you fly and where it is kept.'), ('We give you a price', 'Aircraft are priced by the job, and we set a day, Monday to Friday.'), ('We come to you', 'We bring our own water and power.')],
   work=[('work-plane-hangar.jpg', 'Beechcraft in a hangar after a detail', 'In the hangar', True), ('work-plane-front.jpg', 'Front of the Beechcraft', 'Beechcraft', False), ('work-plane-ramp.jpg', 'Beechcraft on the ramp', 'On the ramp', False)],
-  faq=[('How much does aircraft detailing cost?', 'Aircraft are priced by the job. Call or text (530) 429-1225 and tell us what you fly.'), Q_BOOK],
+  faq=[('How much does aircraft detailing cost?', 'Aircraft are priced by the job. Call or text (530) 520-0070 and tell us what you fly.'), Q_BOOK],
   others=['boat-detailing', 'full-detail', 'ceramic-coating', 'window-tint'], book='Book an aircraft detail'),
  dict(slug='boat-detailing', name='Boat Detailing', eyebrow='Mobile detailing', select='Boat or Aircraft',
   lead='We detail boats as well as cars and trucks. Every boat is different, so boats are priced by the job.',
@@ -87,7 +87,7 @@ PAGES = [
   steps=[('Call or text', 'Tell us what kind of boat it is and where it is kept.'), ('We give you a price', 'Boats are priced by the job, and we set a day, Monday to Friday.'), ('We come to you', 'We bring our own water and power.')],
   work=[('work-boat-red.jpg', 'Red and white ski boat on its trailer', 'Ski boat', True), ('work-horse-trailer.jpg', 'Horse trailer after a detail', 'Horse trailer', False), ('work-airstream.jpg', 'Airstream camper after a detail', 'Airstream', False)],
   work_title='Boats, trailers and campers',
-  faq=[('How much does boat detailing cost?', 'Boats are priced by the job. Call or text (530) 429-1225 and tell us what you have.'), Q_BOOK],
+  faq=[('How much does boat detailing cost?', 'Boats are priced by the job. Call or text (530) 520-0070 and tell us what you have.'), Q_BOOK],
   others=['aircraft-detailing', 'full-detail', 'ceramic-coating', 'window-tint'], book='Book a boat detail'),
  dict(slug='paint-protection-film', name='Paint Protection Film', eyebrow='Coming soon', select='Not sure yet',
   lead='Clear film that guards your paint against rock chips. We are not offering it yet. Call or text if you want to know when we do.',
@@ -102,7 +102,7 @@ def page(p):
     elif p['price']: price = '<div class="price"><small>Starting at</small><b>%s</b></div>' % p['price']
     else: price = '<div class="price"><small>Pricing</small><b class="words">Call for pricing</b></div>'
     if p['price'] and p['price'] != 'soon': cta = '<a class="btn btn-red" href="#quote">Get a Quote</a>' + PHONE
-    else: cta = '<a class="btn btn-red" href="tel:+15304291225">Call (530) 429-1225</a><a class="btn btn-ghost" href="sms:+15304291225">Text Us</a>'
+    else: cta = '<a class="btn btn-red" href="tel:+15305200070">Call (530) 520-0070</a><a class="btn btn-ghost" href="sms:+15305200070">Text Us</a>'
     shot = '<div class="shot"><img src="%s" alt="%s"></div>' % (p['img'], E(p['alt'])) if p['img'] else '<div class="shot slot"><span>Photo coming</span></div>'
     note = '<p class="ourwork"><i>*</i>Every photo is our own work</p>' if p['img'] else '<p class="ourwork">&nbsp;</p>'
     o = ['''<!DOCTYPE html>
@@ -219,7 +219,7 @@ def page(p):
       <div class="rv">
         <span class="eyebrow">Get a quote</span>
         <h2 class="display">%s</h2>
-        <a class="bigphone" href="tel:+15304291225">(530) 429-1225</a>
+        <a class="bigphone" href="tel:+15305200070">(530) 520-0070</a>
         <p class="contact-lines">Call or text, Monday to Friday, 8 am to 4 pm<br><a href="mailto:topnotchdetailing2024@gmail.com">topnotchdetailing2024@gmail.com</a></p>
       </div>
       <form class="qform rv" id="qform" novalidate>
