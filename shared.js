@@ -107,9 +107,9 @@ window.PACKAGES = [
       lead: 'Window tint is done at our shop. Call or text with your vehicle and we will give you a price.',
       fine: 'Tint is priced by vehicle. Our shop is at 8076 Co Rd 43, Glenn.',
       groups: [['', ['Cars, trucks and SUVs', 'Done at our shop', 'Price by phone or text']]] },
-    { name: 'Ceramic Coating', price: '$699', img: 'img/svc-ceramic2.webp',
+    { name: 'Ceramic Coating', quote: true, img: 'img/svc-ceramic2.webp',
       lead: 'Long-lasting paint protection and a deep, glossy finish. The coating repels water, dirt and road grime and makes washing easier.',
-      fine: 'Final price depends on vehicle size, paint condition and the coating you pick. Done at our shop, 8076 Co Rd 43, Glenn.',
+      fine: 'Priced by vehicle size, paint condition and the coating you pick. Done at our shop, 8076 Co Rd 43, Glenn.',
       groups: [['', ['Thorough exterior hand wash', 'Paint decontamination', 'Clay bar treatment as needed', 'Surface preparation', 'Professional ceramic coating application', 'Final inspection']]] },
     { name: 'Full Detail', price: '$250', img: 'img/svc-full2.webp',
       lead: 'A complete interior and exterior detail that leaves your vehicle clean and protected inside and out.',
@@ -149,7 +149,7 @@ window.packageHTML = function (p) {
 };
 window.priceTilesHTML = function () {
     // Phones: no tabs and no long card. A grid of price boxes, each one opens that service's own page.
-    var tiles = [['Window Tint', '', 'window-tint'], ['Ceramic Coating', '$699', 'ceramic-coating'], ['Full Detail', '$250', 'full-detail'], ['Interior Detail', '$185', 'interior-detail', 'Any vehicle size'],
+    var tiles = [['Window Tint', '', 'window-tint'], ['Ceramic Coating', '', 'ceramic-coating'], ['Full Detail', '$250', 'full-detail'], ['Interior Detail', '$185', 'interior-detail', 'Any vehicle size'],
                  ['Exterior Detail', '$130', 'exterior-detail'], ['Wash & Wax', '$199', 'wash-and-wax'], ['Aircraft Detailing', '', 'aircraft-detailing'], ['Boat Detailing', '', 'boat-detailing'], ['RV Detailing', '$15/ft', 'rv-detailing', 'Per foot']];
     return tiles.map(function (t) {
       return '<a class="ptile" href="' + t[2] + '"><span class="n">' + t[0].replace('&', '&amp;') + '<em>Tap to see service</em></span>' +
