@@ -677,3 +677,4 @@ form.qform { background: linear-gradient(160deg, #2b2c30 0, #232427 60%); border
 .bookcard li::before { content: counter(b); font-family: Unbounded, sans-serif; font-weight: 300; color: #ff3d4d; }
 .bookcard .btn { width: 100%; }
 .pside .btn-ghost { margin-top: 10px; }
+.bookcard .btn + .btn { margin-top: 10px; }
