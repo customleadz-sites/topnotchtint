@@ -43,7 +43,7 @@ window.buildSlider = function (trackSel, render) {
 window.cardHTML = function (s) {
   var cls = 'card' + (s.img ? '' : ' empty') + (s.soon ? ' soon' : '');
   return '<a href="' + (s.href || 'pricing') + '" data-card class="' + cls + '">' +
-    (s.img ? '<img src="' + s.img + '" alt="" loading="lazy">' : '') +
+    (s.img ? '<img src="' + s.img + '" alt="' + s.name.replace(/&/g, '&amp;') + ' by Top Notch in Chico, CA" loading="lazy">' : '') +
     (s.soon ? '<span class="badge">Coming soon</span>' : '') +
     '<h3>' + s.name + '</h3><p>' + s.line + '</p><span class="rule"></span></a>';
 };
@@ -155,7 +155,7 @@ window.packageHTML = function (p) {
           return '<div>' + (g[0] ? '<h4>' + g[0] + '</h4>' : '') + '<ul>' + g[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
         }).join('') + '</div></div>' +
         '<div class="pside"><div class="price">' + (p.quote ? '<small>Pricing</small><b class="call">Call for pricing</b>' : '<small>' + (p.label || 'Starting at') + '</small><b>' + p.price + '</b>') + '</div>' +
-        (p.img ? '<div class="pshot"><img src="' + p.img + '" alt=""></div>' : '<div class="pshot slot"></div>') +
+        (p.img ? '<div class="pshot"><img src="' + p.img + '" alt="' + p.name.replace(/&/g, '&amp;') + ' by Top Notch in Chico, CA"></div>' : '<div class="pshot slot"></div>') +
         '<a class="btn btn-red" href="tel:+15305200070">Call (530) 520-0070</a>' + '<a class="btn btn-ghost" data-book href="https://book.housecallpro.com/book/Top-Notch-Tint--Detailing/06d90005c1b14ed7a25771aea8e80416?v2=true">Request an Appointment</a>' + '<p class="fine">' + p.fine + '</p></div>');
 };
 window.priceTilesHTML = function () {
