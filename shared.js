@@ -42,7 +42,7 @@ window.buildSlider = function (trackSel, render) {
 window.cardHTML = function (s) {
   var cls = 'card' + (s.img ? '' : ' empty') + (s.soon ? ' soon' : '');
   return '<a href="' + (s.href || 'pricing') + '" data-card class="' + cls + '">' +
-    (s.img ? '<img src="' + s.img + '" alt="" loading="lazy">' : '<span class="slot-note">Photo coming</span>') +
+    (s.img ? '<img src="' + s.img + '" alt="" loading="lazy">' : '') +
     (s.soon ? '<span class="badge">Coming soon</span>' : '') +
     '<h3>' + s.name + '</h3><p>' + s.line + '</p><span class="rule"></span></a>';
 };
@@ -108,7 +108,7 @@ window.PACKAGES = [
       groups: [['', ['Cars, trucks and SUVs', 'Done at our shop', 'Price by phone or text']]] },
     { name: 'Ceramic Coating', price: '$699', img: 'img/svc-ceramic2.webp',
       lead: 'Long-lasting paint protection and a deep, glossy finish. The coating repels water, dirt and road grime and makes washing easier.',
-      fine: 'Final price depends on vehicle size, paint condition and the coating you pick.',
+      fine: 'Final price depends on vehicle size, paint condition and the coating you pick. Done at our shop, 8076 Co Rd 43, Glenn.',
       groups: [['', ['Thorough exterior hand wash', 'Paint decontamination', 'Clay bar treatment as needed', 'Surface preparation', 'Professional ceramic coating application', 'Final inspection']]] },
     { name: 'Full Detail', price: '$299', img: 'img/svc-full2.webp',
       lead: 'A complete interior and exterior detail that leaves your vehicle clean and protected inside and out.',
@@ -139,7 +139,7 @@ window.packageHTML = function (p) {
           return '<div>' + (g[0] ? '<h4>' + g[0] + '</h4>' : '') + '<ul>' + g[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
         }).join('') + '</div></div>' +
         '<div class="pside"><div class="price">' + (p.quote ? '<small>Pricing</small><b class="call">Call for pricing</b>' : '<small>Starting at</small><b>' + p.price + '</b>') + '</div>' +
-        (p.img ? '<div class="pshot"><img src="' + p.img + '" alt=""></div>' : '<div class="pshot slot"><span>Photo coming</span></div>') +
+        (p.img ? '<div class="pshot"><img src="' + p.img + '" alt=""></div>' : '<div class="pshot slot"></div>') +
         '<a class="btn btn-red" href="tel:+15305200070">Call (530) 520-0070</a>' + '<p class="fine">' + p.fine + '</p></div>');
 };
 window.priceTilesHTML = function () {
