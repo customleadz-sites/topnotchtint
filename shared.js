@@ -4,10 +4,11 @@ window.SERVICES = [
   { name: 'Ceramic Coating',    line: 'Long-lasting paint protection and a deep gloss.',            img: 'img/svc-ceramic2.webp', href: 'ceramic-coating' },
   { name: 'Full Detail',        line: 'Inside and out, top to bottom.',                             img: 'img/svc-full2.webp', href: 'full-detail' },
   { name: 'Interior Detail',    line: 'Deep clean for seats, carpets and every hard-to-reach spot.', img: 'img/svc-interior.webp', href: 'interior-detail' },
-  { name: 'Exterior Detail',    line: 'Foam pre-wash, hand wash, wheels and spray wax.',            img: 'img/svc-exterior2.webp', href: 'exterior-detail' },
+  { name: 'Exterior Detail',    line: 'Foam pre-wash, hand wash, wheels and a ceramic sealant.',            img: 'img/svc-exterior2.webp', href: 'exterior-detail' },
   { name: 'Wash & Wax',         line: 'Hand wash plus a premium wax for shine and protection.',     img: 'img/svc-wax2.webp', href: 'wash-and-wax' },
   { name: 'Aircraft Detailing', line: 'Call for pricing.',                                          img: 'img/svc-aircraft2.webp', href: 'aircraft-detailing' },
   { name: 'Boat Detailing',     line: 'Call for pricing.',                                          img: 'img/svc-boat.webp', href: 'boat-detailing' },
+  { name: 'RV Detailing',       line: 'Outside wash and spray wax, $15 a foot.',                     img: 'img/work-airstream.webp', href: 'rv-detailing' },
   { name: 'Paint Protection Film', line: 'Clear film that guards against rock chips.',              img: '', soon: true, href: 'paint-protection-film' }
 ];
 
@@ -50,8 +51,8 @@ window.cardHTML = function (s) {
 // Top bar, menu and footer, the same on every page. current = 'home' or 'services'.
 window.renderChrome = function (current) {
   function cur(k) { return current === k ? ' aria-current="page"' : ''; }
-  // dropdown order = three columns read top to bottom: tint / ceramic / film, then full / interior / exterior, then wash / aircraft / boat
-  var subOrder = ['Window Tint', 'Ceramic Coating', 'Paint Protection Film', 'Full Detail', 'Interior Detail', 'Exterior Detail', 'Wash & Wax', 'Aircraft Detailing', 'Boat Detailing'];
+  // dropdown order = three columns read top to bottom: tint / ceramic / film, then full / interior / exterior / wash, then aircraft / boat / RV (column breaks are set in site.css)
+  var subOrder = ['Window Tint', 'Ceramic Coating', 'Paint Protection Film', 'Full Detail', 'Interior Detail', 'Exterior Detail', 'Wash & Wax', 'Aircraft Detailing', 'Boat Detailing', 'RV Detailing'];
   var sub = subOrder.map(function (n) { return window.SERVICES.filter(function (s) { return s.name === n; })[0]; }).map(function (s) { return '<a href="' + (s.href || 'services') + '">' + s.name + '</a>'; }).join('');
   document.getElementById('chrome-top').innerHTML =
     '<div class="topbar"><div><span>Chico, CA and nearby</span><span class="tb-hours">Mon to Fri, 8 am to 4 pm</span><span class="tb-ins">Licensed and Insured</span></div>' +
@@ -110,23 +111,27 @@ window.PACKAGES = [
       lead: 'Long-lasting paint protection and a deep, glossy finish. The coating repels water, dirt and road grime and makes washing easier.',
       fine: 'Final price depends on vehicle size, paint condition and the coating you pick. Done at our shop, 8076 Co Rd 43, Glenn.',
       groups: [['', ['Thorough exterior hand wash', 'Paint decontamination', 'Clay bar treatment as needed', 'Surface preparation', 'Professional ceramic coating application', 'Final inspection']]] },
-    { name: 'Full Detail', price: '$299', img: 'img/svc-full2.webp',
+    { name: 'Full Detail', price: '$250', img: 'img/svc-full2.webp',
       lead: 'A complete interior and exterior detail that leaves your vehicle clean and protected inside and out.',
-      fine: 'Final price depends on vehicle size, condition and cleaning needs.',
-      groups: [['Interior', ['Thorough interior vacuuming', 'Carpet and floor mat cleaning', 'Seat cleaning', 'Carpet and upholstery cleaning as needed', 'Dashboard and center console cleaning', 'Door panels and trim cleaning', 'Cup holders and interior compartments', 'Interior window cleaning', 'Hard-to-reach areas', 'Interior surface protection']],
-               ['Exterior', ['Foam cannon pre-wash', 'Thorough hand wash', 'Wheel and tire cleaning', 'Bug and road grime removal', 'Door jamb cleaning', 'Exterior window cleaning', 'Microfiber hand drying', 'Protective wax for added shine']]] },
-    { name: 'Interior Detail', price: '$199', img: 'img/svc-interior.webp',
-      lead: 'A deep clean that removes built-up dirt, dust, stains and everyday grime.',
-      fine: 'Final price depends on vehicle size and condition.',
-      groups: [['', ['Thorough vacuuming of carpets, seats and floor mats', 'Deep cleaning of carpets and upholstery', 'Dashboard, center console and door panels', 'Cup holders, vents and hard-to-reach areas', 'Interior glass cleaning', 'Cleaning and conditioning of interior surfaces', 'Door jamb cleaning', 'Final touch-up']]] },
-    { name: 'Exterior Detail', price: '$149', img: 'img/svc-exterior2.webp',
+      fine: 'Coupe or sedan $250. Small SUV, crossover or small truck $300. Truck or large SUV $350.',
+      groups: [['Interior', ['Thorough interior vacuuming', 'Carpet and floor mat cleaning', 'Seat cleaning', 'Dashboard and center console cleaning', 'Door panels and trim cleaning', 'Cup holders and interior compartments', 'Interior window cleaning', 'Hard-to-reach areas', 'Interior surface protection']],
+               ['Exterior', ['Foam cannon pre-wash', 'Thorough hand wash', 'Wheel and tire cleaning', 'Bug and road grime removal', 'Door jamb cleaning', 'Exterior window cleaning', 'Microfiber hand drying', 'Ceramic sealant for shine and protection']]] },
+    { name: 'Interior Detail', price: '$185', label: 'Any vehicle size', img: 'img/svc-interior.webp',
+      lead: 'A deep clean that removes built-up dirt, dust and everyday grime, with a seat shampoo or leather conditioning included.',
+      fine: 'Same price for any vehicle size. Heavy pet hair removal and carpet shampoo are extra.',
+      groups: [['', ['Thorough vacuuming of carpets, seats and floor mats', 'Seat shampoo or leather conditioning', 'Minor stain removal', 'Dashboard, center console and door panels', 'Cup holders, vents and hard-to-reach areas', 'Interior glass cleaning', 'Cleaning and conditioning of interior surfaces', 'Door jamb cleaning', 'Final touch-up']]] },
+    { name: 'Exterior Detail', price: '$130', img: 'img/svc-exterior2.webp',
       lead: 'A thorough exterior clean with professional-grade products.',
-      fine: 'Final price depends on vehicle size and condition.',
-      groups: [['', ['Foam cannon pre-wash', 'Thorough hand wash', 'Wheel and tire cleaning', 'Bug and road grime removal', 'Exterior window cleaning', 'Door jamb cleaning', 'Microfiber hand drying', 'Protective spray wax for added shine']]] },
+      fine: 'Sedan or coupe $130. Mid-size SUV or small truck $150. Large SUV or large truck $170.',
+      groups: [['', ['Foam cannon pre-wash', 'Thorough hand wash', 'Wheel and tire cleaning', 'Bug and road grime removal', 'Exterior window cleaning', 'Door jamb cleaning', 'Trim restoration and tire dressing', 'Microfiber hand drying', 'Ceramic sealant for lasting shine']]] },
     { name: 'Wash & Wax', price: '$199', img: 'img/svc-wax2.webp',
       lead: 'A deep exterior clean plus a layer of wax to add shine and help protect the paint.',
       fine: 'Final price depends on vehicle size and condition.',
       groups: [['', ['Thorough exterior hand wash', 'Foam cannon pre-soak', 'Wheel and tire cleaning', 'Bug and road grime removal', 'Exterior window cleaning', 'Door jamb cleaning', 'Hand drying with microfiber towels', 'Premium wax for shine and paint protection']]] },
+    { name: 'RV Detailing', price: '$15', label: 'Per foot', img: 'img/work-airstream.webp',
+      lead: 'An outside wash and wax for motorhomes, campers and travel trailers.',
+      fine: 'A 20 foot RV is $300, a 30 foot is $450 and a 40 foot is $600.',
+      groups: [['', ['Full wash of the sides and roof', 'Wheel cleaning', 'Tire and trim dressing', '6 month ceramic spray wax']]] },
     { name: 'Boats & Aircraft', quote: true, img: 'img/svc-aircraft2.webp',
       lead: 'Every boat and aircraft is different, so we price each one. Call or text, and send a few photos if you can.',
       fine: 'Priced by size and condition.',
@@ -138,21 +143,21 @@ window.packageHTML = function (p) {
         '<div class="groups' + (p.groups.length === 1 ? ' one' : '') + '">' + p.groups.map(function (g) {
           return '<div>' + (g[0] ? '<h4>' + g[0] + '</h4>' : '') + '<ul>' + g[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
         }).join('') + '</div></div>' +
-        '<div class="pside"><div class="price">' + (p.quote ? '<small>Pricing</small><b class="call">Call for pricing</b>' : '<small>Starting at</small><b>' + p.price + '</b>') + '</div>' +
+        '<div class="pside"><div class="price">' + (p.quote ? '<small>Pricing</small><b class="call">Call for pricing</b>' : '<small>' + (p.label || 'Starting at') + '</small><b>' + p.price + '</b>') + '</div>' +
         (p.img ? '<div class="pshot"><img src="' + p.img + '" alt=""></div>' : '<div class="pshot slot"></div>') +
         '<a class="btn btn-red" href="tel:+15305200070">Call (530) 520-0070</a>' + '<p class="fine">' + p.fine + '</p></div>');
 };
 window.priceTilesHTML = function () {
     // Phones: no tabs and no long card. A grid of price boxes, each one opens that service's own page.
-    var tiles = [['Window Tint', '', 'window-tint'], ['Ceramic Coating', '$699', 'ceramic-coating'], ['Full Detail', '$299', 'full-detail'], ['Interior Detail', '$199', 'interior-detail'],
-                 ['Exterior Detail', '$149', 'exterior-detail'], ['Wash & Wax', '$199', 'wash-and-wax'], ['Aircraft Detailing', '', 'aircraft-detailing'], ['Boat Detailing', '', 'boat-detailing']];
+    var tiles = [['Window Tint', '', 'window-tint'], ['Ceramic Coating', '$699', 'ceramic-coating'], ['Full Detail', '$250', 'full-detail'], ['Interior Detail', '$185', 'interior-detail', 'Any vehicle size'],
+                 ['Exterior Detail', '$130', 'exterior-detail'], ['Wash & Wax', '$199', 'wash-and-wax'], ['Aircraft Detailing', '', 'aircraft-detailing'], ['Boat Detailing', '', 'boat-detailing'], ['RV Detailing', '$15/ft', 'rv-detailing', 'Per foot']];
     return tiles.map(function (t) {
       return '<a class="ptile" href="' + t[2] + '"><span class="n">' + t[0].replace('&', '&amp;') + '<em>Tap to see service</em></span>' +
-        (t[1] ? '<small>Starting at</small><b>' + t[1] + '</b>' : '<small>Pricing</small><b class="call">Call for pricing</b>') + '<i>See details</i></a>';
+        (t[1] ? '<small>' + (t[3] || 'Starting at') + '</small><b>' + t[1] + '</b>' : '<small>Pricing</small><b class="call">Call for pricing</b>') + '<i>See details</i></a>';
     }).join('');
 };
 window.initPricing = function () {
-    var slugs = ['tint', 'ceramic', 'full', 'interior', 'exterior', 'wax', 'boats-aircraft'];
+    var slugs = ['tint', 'ceramic', 'full', 'interior', 'exterior', 'wax', 'rv', 'boats-aircraft'];
     var quoteHref = document.getElementById('quote') ? '#quote' : '/#quote';
     var tabs = document.getElementById('ptabs'), card = document.getElementById('pcard');
     tabs.innerHTML = PACKAGES.map(function (p, i) { return '<button type="button" role="tab" data-i="' + i + '">' + p.name + '</button>'; }).join('');
