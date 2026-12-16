@@ -69,13 +69,13 @@ window.renderChrome = function (current) {
     '<footer class="foot"><div class="wrap"><div><a class="brand" href="/"><img src="img/logo.svg" alt="Top Notch Tint &amp; Detailing" width="464" height="212"></a>' +
     '<p class="blurb">Window tint and mobile detailing in Chico, CA and the towns around it. Licensed and insured.</p></div>' +
     '<div><h4>Services</h4><ul>' + window.SERVICES.filter(function (s) { return !s.soon; }).map(function (s) { return '<li><a href="' + (s.href || 'services') + '">' + s.name + '</a></li>'; }).join('') + '</ul></div>' +
-    '<div><h4>Contact</h4><ul><li><a href="tel:+15305200070">(530) 520-0070</a></li><li><a href="sms:+15305200070">Text us</a></li><li><a href="mailto:topnotchdetailing2024@gmail.com">Email us</a></li><li><a href="/#quote">Get a quote</a></li><li><a href="https://www.facebook.com/profile.php?id=61556677089427" target="_blank" rel="noopener">Facebook</a></li></ul></div>' +
+    '<div><h4>Contact</h4><ul><li><a href="tel:+15305200070">(530) 520-0070</a></li><li><a href="sms:+15305200070">Text us</a></li><li><a href="mailto:topnotchdetailing2024@gmail.com">Email us</a></li><li><a data-book href="https://book.housecallpro.com/book/Top-Notch-Tint--Detailing/06d90005c1b14ed7a25771aea8e80416?v2=true">Request an appointment</a></li><li><a href="https://www.facebook.com/profile.php?id=61556677089427" target="_blank" rel="noopener">Facebook</a></li></ul></div>' +
     '<div><h4>Hours</h4><ul><li>Monday to Friday</li><li>8 am to 4 pm</li></ul><h4 class="h-shop">Shop</h4><ul><li><a href="https://maps.app.goo.gl/XoSMFdUsTJ5Dq4W46" target="_blank" rel="noopener">8076 Co Rd 43<br>Glenn, CA 95943</a></li></ul></div></div>' +
     '<div class="foot-base"><span>© 2026 Top Notch Tint &amp; Detailing</span><a href="privacy">Privacy Policy</a></div>' +
     '<div class="cl-credit">Website built and managed by <a href="https://www.customleadz.com" target="_blank" rel="noopener">www.customleadz.com</a></div></footer>';
 };
 
-// Phone menu, the services dropdown inside it, section reveals, and the (not yet connected) quote form.
+// Phone menu, the services dropdown inside it, section reveals, and the booking window.
 window.initPage = function () {
   var m = document.querySelector('.menu'), t = document.querySelector('.toggle');
   t.addEventListener('click', function () { var o = m.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
@@ -97,8 +97,19 @@ window.initPage = function () {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     [].forEach.call(els, function (e) { io.observe(e); });
   }
-  var f = document.getElementById('qform');
-  if (f) f.addEventListener('submit', function (e) { e.preventDefault(); document.getElementById('qmsg').textContent = 'Preview only. The form is not connected yet.'; });
+  // Housecall Pro booking window (Brandon's embed code). Every link marked data-book opens it over the page.
+  // If their script has not loaded, the link simply opens the booking page instead, so the button never dies.
+  function loadBooking() {
+    var h = document.createElement('script'); h.async = true;
+    h.src = 'https://online-booking.housecallpro.com/script.js?token=06d90005c1b14ed7a25771aea8e80416&orgName=Top-Notch-Tint--Detailing';
+    document.body.appendChild(h);
+  }
+  if (document.readyState === 'complete') loadBooking(); else window.addEventListener('load', loadBooking);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-book]');
+    if (!b || !window.HCPWidget || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); HCPWidget.openModal();
+  });
 };
 
 // Pricing card with tabs. Used on the home page and the pricing page. pricing#ceramic (etc.) opens on that tab.
@@ -135,7 +146,7 @@ window.PACKAGES = [
     { name: 'Boats & Aircraft', quote: true, img: 'img/svc-aircraft2.webp',
       lead: 'Every boat and aircraft is different, so we price each one. Call or text, and send a few photos if you can.',
       fine: 'Priced by size and condition.',
-      groups: [['', ['Boat detailing', 'Aircraft detailing', 'Photos help us quote faster']]] }
+      groups: [['', ['Boat detailing', 'Aircraft detailing', 'Photos help us price it faster']]] }
   ];
 window.packageHTML = function (p) {
   return (
@@ -145,7 +156,7 @@ window.packageHTML = function (p) {
         }).join('') + '</div></div>' +
         '<div class="pside"><div class="price">' + (p.quote ? '<small>Pricing</small><b class="call">Call for pricing</b>' : '<small>' + (p.label || 'Starting at') + '</small><b>' + p.price + '</b>') + '</div>' +
         (p.img ? '<div class="pshot"><img src="' + p.img + '" alt=""></div>' : '<div class="pshot slot"></div>') +
-        '<a class="btn btn-red" href="tel:+15305200070">Call (530) 520-0070</a>' + '<p class="fine">' + p.fine + '</p></div>');
+        '<a class="btn btn-red" href="tel:+15305200070">Call (530) 520-0070</a>' + '<a class="btn btn-ghost" data-book href="https://book.housecallpro.com/book/Top-Notch-Tint--Detailing/06d90005c1b14ed7a25771aea8e80416?v2=true">Request an Appointment</a>' + '<p class="fine">' + p.fine + '</p></div>');
 };
 window.priceTilesHTML = function () {
     // Phones: no tabs and no long card. A grid of price boxes, each one opens that service's own page.
@@ -158,7 +169,6 @@ window.priceTilesHTML = function () {
 };
 window.initPricing = function () {
     var slugs = ['tint', 'ceramic', 'full', 'interior', 'exterior', 'wax', 'rv', 'boats-aircraft'];
-    var quoteHref = document.getElementById('quote') ? '#quote' : '/#quote';
     var tabs = document.getElementById('ptabs'), card = document.getElementById('pcard');
     tabs.innerHTML = PACKAGES.map(function (p, i) { return '<button type="button" role="tab" data-i="' + i + '">' + p.name + '</button>'; }).join('');
     function show(i) {
