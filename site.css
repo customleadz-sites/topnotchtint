@@ -648,3 +648,16 @@ form.qform { background: linear-gradient(160deg, #2b2c30 0, #232427 60%); border
 .foot .h-shop { margin-top: 22px; }
 .foot .h-shop + ul { line-height: 1.6; }
 @media (max-width: 900px) { .gcols { grid-template-columns: 1fr; gap: 28px; margin-top: 30px; } }
+
+/* two compact bullet lists side by side, last section on the tint page */
+.twolists { padding-top: clamp(40px, 4.5vw, 64px); padding-bottom: clamp(48px, 5vw, 72px); }
+.twolists .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 44px clamp(36px, 6vw, 96px); align-items: start; }
+.sec.twolists h2 { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.25; margin-top: 12px; }
+.twolists ul { list-style: none; padding: 0; margin: 20px 0 0; }
+.twolists li { position: relative; padding: 0 0 14px 30px; }
+.twolists li::before { content: ""; position: absolute; left: 0; top: 11px; width: 16px; height: 2px; background: var(--red); transform: skewX(-20deg); }
+.twolists h3 { font: 600 16px/1.4 Figtree, sans-serif; color: var(--text); }
+.twolists li p { color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 540px; }
+.twolists .gnote { margin-top: 4px; font-size: 13px; }
+@media (max-width: 900px) { .twolists .wrap { grid-template-columns: 1fr; } }
+@media (min-width: 901px) { .twolists .wrap h2 { min-height: 2.5em; } }
