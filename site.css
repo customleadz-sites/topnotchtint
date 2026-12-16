@@ -636,3 +636,15 @@ form.qform { background: linear-gradient(160deg, #2b2c30 0, #232427 60%); border
 .legal a { color: #ff3d4d; }
 .legal strong { color: #fff; font-weight: 600; }
 #chrome-top { box-shadow: 0 10px 24px rgba(0,0,0,.28); }
+
+/* ---------- text blocks on the service, pricing and service area pages (2026-12-15) ---------- */
+.sec h2.eyebrow { font-size: 12.5px; margin-top: 0; }
+.gcols { display: grid; grid-template-columns: 1fr 1fr; gap: 38px clamp(36px, 6vw, 96px); margin-top: 42px; }
+.gcols > div { border-top: 1px solid var(--line); padding-top: 24px; }
+.gcols h3 { font-family: Unbounded, sans-serif; font-weight: 400; font-size: 18px; line-height: 1.3; margin-bottom: 10px; }
+.gcols p { color: #b9babd; font-size: 16.5px; line-height: 1.6; max-width: 560px; }
+.gnote { color: var(--muted); font-size: 14px; margin-top: 30px; }
+.gcols a, .gnote a, .steps a, .faq details p a, .tint li a { color: var(--text); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+.foot .h-shop { margin-top: 22px; }
+.foot .h-shop + ul { line-height: 1.6; }
+@media (max-width: 900px) { .gcols { grid-template-columns: 1fr; gap: 28px; margin-top: 30px; } }

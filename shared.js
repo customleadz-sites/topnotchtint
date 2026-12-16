@@ -1,13 +1,13 @@
 // Service cards. Tint first (live since 2026-12-10), paint protection film is the only "coming soon". Order: what Brandon wants most first, "coming soon" last.
 window.SERVICES = [
   { name: 'Window Tint',        line: 'Done at our shop. Call for pricing.',                        img: '', href: 'window-tint' },
-  { name: 'Ceramic Coating',    line: 'Long-lasting paint protection and a deep gloss.',            img: 'img/svc-ceramic2.jpg', href: 'ceramic-coating' },
-  { name: 'Full Detail',        line: 'Inside and out, top to bottom.',                             img: 'img/svc-full2.jpg', href: 'full-detail' },
-  { name: 'Interior Detail',    line: 'Deep clean for seats, carpets and every hard-to-reach spot.', img: 'img/svc-interior.jpg', href: 'interior-detail' },
-  { name: 'Exterior Detail',    line: 'Foam pre-wash, hand wash, wheels and spray wax.',            img: 'img/svc-exterior2.jpg', href: 'exterior-detail' },
-  { name: 'Wash & Wax',         line: 'Hand wash plus a premium wax for shine and protection.',     img: 'img/svc-wax2.jpg', href: 'wash-and-wax' },
-  { name: 'Aircraft Detailing', line: 'Call for pricing.',                                          img: 'img/svc-aircraft2.jpg', href: 'aircraft-detailing' },
-  { name: 'Boat Detailing',     line: 'Call for pricing.',                                          img: 'img/svc-boat.jpg', href: 'boat-detailing' },
+  { name: 'Ceramic Coating',    line: 'Long-lasting paint protection and a deep gloss.',            img: 'img/svc-ceramic2.webp', href: 'ceramic-coating' },
+  { name: 'Full Detail',        line: 'Inside and out, top to bottom.',                             img: 'img/svc-full2.webp', href: 'full-detail' },
+  { name: 'Interior Detail',    line: 'Deep clean for seats, carpets and every hard-to-reach spot.', img: 'img/svc-interior.webp', href: 'interior-detail' },
+  { name: 'Exterior Detail',    line: 'Foam pre-wash, hand wash, wheels and spray wax.',            img: 'img/svc-exterior2.webp', href: 'exterior-detail' },
+  { name: 'Wash & Wax',         line: 'Hand wash plus a premium wax for shine and protection.',     img: 'img/svc-wax2.webp', href: 'wash-and-wax' },
+  { name: 'Aircraft Detailing', line: 'Call for pricing.',                                          img: 'img/svc-aircraft2.webp', href: 'aircraft-detailing' },
+  { name: 'Boat Detailing',     line: 'Call for pricing.',                                          img: 'img/svc-boat.webp', href: 'boat-detailing' },
   { name: 'Paint Protection Film', line: 'Clear film that guards against rock chips.',              img: '', soon: true, href: 'paint-protection-film' }
 ];
 
@@ -56,8 +56,8 @@ window.renderChrome = function (current) {
   document.getElementById('chrome-top').innerHTML =
     '<div class="topbar"><div><span>Chico, CA and nearby</span><span class="tb-hours">Mon to Fri, 8 am to 4 pm</span><span class="tb-ins">Licensed and Insured</span></div>' +
     '<a href="tel:+15305200070">Call or text (530) 520-0070</a></div>' +
-    '<header class="menu"><a class="brand" href="a1"><img src="img/logo.svg" alt="Top Notch Tint &amp; Detailing" width="464" height="212"></a>' +
-    '<nav aria-label="Main"><a href="a1"' + cur('home') + '>Home</a>' +
+    '<header class="menu"><a class="brand" href="/"><img src="img/logo.svg" alt="Top Notch Tint &amp; Detailing" width="464" height="212"></a>' +
+    '<nav aria-label="Main"><a href="/"' + cur('home') + '>Home</a>' +
     '<div class="has-sub"><a href="services"' + cur('services') + '>Services</a>' +
     '<button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show all services">+</button>' +
     '<div class="sub">' + sub + '<a class="all" href="services">All services</a></div></div>' +
@@ -65,11 +65,11 @@ window.renderChrome = function (current) {
     '<a class="btn btn-red" href="tel:+15305200070">Call (530) 520-0070</a>' +
     '<button class="toggle" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button></header>';
   document.getElementById('chrome-foot').outerHTML =
-    '<footer class="foot"><div class="wrap"><div><a class="brand" href="a1"><img src="img/logo.svg" alt="Top Notch Tint &amp; Detailing" width="464" height="212"></a>' +
+    '<footer class="foot"><div class="wrap"><div><a class="brand" href="/"><img src="img/logo.svg" alt="Top Notch Tint &amp; Detailing" width="464" height="212"></a>' +
     '<p class="blurb">Window tint and mobile detailing in Chico, CA and the towns around it. Licensed and insured.</p></div>' +
     '<div><h4>Services</h4><ul>' + window.SERVICES.filter(function (s) { return !s.soon; }).map(function (s) { return '<li><a href="' + (s.href || 'services') + '">' + s.name + '</a></li>'; }).join('') + '</ul></div>' +
-    '<div><h4>Contact</h4><ul><li><a href="tel:+15305200070">(530) 520-0070</a></li><li><a href="sms:+15305200070">Text us</a></li><li><a href="mailto:topnotchdetailing2024@gmail.com">Email us</a></li><li><a href="a1#quote">Get a quote</a></li></ul></div>' +
-    '<div><h4>Hours</h4><ul><li>Monday to Friday</li><li>8 am to 4 pm</li><li>Chico, CA</li></ul></div></div>' +
+    '<div><h4>Contact</h4><ul><li><a href="tel:+15305200070">(530) 520-0070</a></li><li><a href="sms:+15305200070">Text us</a></li><li><a href="mailto:topnotchdetailing2024@gmail.com">Email us</a></li><li><a href="/#quote">Get a quote</a></li><li><a href="https://www.facebook.com/profile.php?id=61556677089427" target="_blank" rel="noopener">Facebook</a></li></ul></div>' +
+    '<div><h4>Hours</h4><ul><li>Monday to Friday</li><li>8 am to 4 pm</li></ul><h4 class="h-shop">Shop</h4><ul><li><a href="https://maps.app.goo.gl/XoSMFdUsTJ5Dq4W46" target="_blank" rel="noopener">8076 Co Rd 43<br>Glenn, CA 95943</a></li></ul></div></div>' +
     '<div class="foot-base"><span>© 2026 Top Notch Tint &amp; Detailing</span><a href="privacy">Privacy Policy</a></div>' +
     '<div class="cl-credit">Website built and managed by <a href="https://www.customleadz.com" target="_blank" rel="noopener">www.customleadz.com</a></div></footer>';
 };
@@ -104,61 +104,69 @@ window.initPage = function () {
 window.PACKAGES = [
     { name: 'Window Tint', quote: true, img: '',
       lead: 'Window tint is done at our shop. Call or text with your vehicle and we will give you a price.',
-      fine: 'Tint is priced by vehicle. Shop address coming soon.',
+      fine: 'Tint is priced by vehicle. Our shop is at 8076 Co Rd 43, Glenn.',
       groups: [['', ['Cars, trucks and SUVs', 'Done at our shop', 'Price by phone or text']]] },
-    { name: 'Ceramic Coating', price: '$699', img: 'img/svc-ceramic2.jpg',
+    { name: 'Ceramic Coating', price: '$699', img: 'img/svc-ceramic2.webp',
       lead: 'Long-lasting paint protection and a deep, glossy finish. The coating repels water, dirt and road grime and makes washing easier.',
       fine: 'Final price depends on vehicle size, paint condition and the coating you pick.',
       groups: [['', ['Thorough exterior hand wash', 'Paint decontamination', 'Clay bar treatment as needed', 'Surface preparation', 'Professional ceramic coating application', 'Final inspection']]] },
-    { name: 'Full Detail', price: '$299', img: 'img/svc-full2.jpg',
+    { name: 'Full Detail', price: '$299', img: 'img/svc-full2.webp',
       lead: 'A complete interior and exterior detail that leaves your vehicle clean and protected inside and out.',
       fine: 'Final price depends on vehicle size, condition and cleaning needs.',
       groups: [['Interior', ['Thorough interior vacuuming', 'Carpet and floor mat cleaning', 'Seat cleaning', 'Carpet and upholstery cleaning as needed', 'Dashboard and center console cleaning', 'Door panels and trim cleaning', 'Cup holders and interior compartments', 'Interior window cleaning', 'Hard-to-reach areas', 'Interior surface protection']],
                ['Exterior', ['Foam cannon pre-wash', 'Thorough hand wash', 'Wheel and tire cleaning', 'Bug and road grime removal', 'Door jamb cleaning', 'Exterior window cleaning', 'Microfiber hand drying', 'Protective wax for added shine']]] },
-    { name: 'Interior Detail', price: '$199', img: 'img/svc-interior.jpg',
+    { name: 'Interior Detail', price: '$199', img: 'img/svc-interior.webp',
       lead: 'A deep clean that removes built-up dirt, dust, stains and everyday grime.',
       fine: 'Final price depends on vehicle size and condition.',
       groups: [['', ['Thorough vacuuming of carpets, seats and floor mats', 'Deep cleaning of carpets and upholstery', 'Dashboard, center console and door panels', 'Cup holders, vents and hard-to-reach areas', 'Interior glass cleaning', 'Cleaning and conditioning of interior surfaces', 'Door jamb cleaning', 'Final touch-up']]] },
-    { name: 'Exterior Detail', price: '$149', img: 'img/svc-exterior2.jpg',
+    { name: 'Exterior Detail', price: '$149', img: 'img/svc-exterior2.webp',
       lead: 'A thorough exterior clean with professional-grade products.',
       fine: 'Final price depends on vehicle size and condition.',
       groups: [['', ['Foam cannon pre-wash', 'Thorough hand wash', 'Wheel and tire cleaning', 'Bug and road grime removal', 'Exterior window cleaning', 'Door jamb cleaning', 'Microfiber hand drying', 'Protective spray wax for added shine']]] },
-    { name: 'Wash & Wax', price: '$199', img: 'img/svc-wax2.jpg',
+    { name: 'Wash & Wax', price: '$199', img: 'img/svc-wax2.webp',
       lead: 'A deep exterior clean plus a layer of wax to add shine and help protect the paint.',
       fine: 'Final price depends on vehicle size and condition.',
       groups: [['', ['Thorough exterior hand wash', 'Foam cannon pre-soak', 'Wheel and tire cleaning', 'Bug and road grime removal', 'Exterior window cleaning', 'Door jamb cleaning', 'Hand drying with microfiber towels', 'Premium wax for shine and paint protection']]] },
-    { name: 'Boats & Aircraft', quote: true, img: 'img/svc-aircraft2.jpg',
+    { name: 'Boats & Aircraft', quote: true, img: 'img/svc-aircraft2.webp',
       lead: 'Every boat and aircraft is different, so we price each one. Call or text, and send a few photos if you can.',
       fine: 'Priced by size and condition.',
       groups: [['', ['Boat detailing', 'Aircraft detailing', 'Photos help us quote faster']]] }
   ];
-window.initPricing = function () {
-    var slugs = ['tint', 'ceramic', 'full', 'interior', 'exterior', 'wax', 'boats-aircraft'];
-    var quoteHref = document.getElementById('quote') ? '#quote' : 'a1#quote';
-    var tabs = document.getElementById('ptabs'), card = document.getElementById('pcard');
-    tabs.innerHTML = PACKAGES.map(function (p, i) { return '<button type="button" role="tab" data-i="' + i + '">' + p.name + '</button>'; }).join('');
-    function show(i) {
-      var p = PACKAGES[i];
-      [].forEach.call(tabs.children, function (b, n) { b.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
-      card.innerHTML =
+window.packageHTML = function (p) {
+  return (
         '<div><h3>' + p.name + '</h3><p class="lead">' + p.lead + '</p>' +
         '<div class="groups' + (p.groups.length === 1 ? ' one' : '') + '">' + p.groups.map(function (g) {
           return '<div>' + (g[0] ? '<h4>' + g[0] + '</h4>' : '') + '<ul>' + g[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
         }).join('') + '</div></div>' +
         '<div class="pside"><div class="price">' + (p.quote ? '<small>Pricing</small><b class="call">Call for pricing</b>' : '<small>Starting at</small><b>' + p.price + '</b>') + '</div>' +
         (p.img ? '<div class="pshot"><img src="' + p.img + '" alt=""></div>' : '<div class="pshot slot"><span>Photo coming</span></div>') +
-        '<a class="btn btn-red" href="tel:+15305200070">Call (530) 520-0070</a>' + '<p class="fine">' + p.fine + '</p></div>';
-      card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
-    }
+        '<a class="btn btn-red" href="tel:+15305200070">Call (530) 520-0070</a>' + '<p class="fine">' + p.fine + '</p></div>');
+};
+window.priceTilesHTML = function () {
     // Phones: no tabs and no long card. A grid of price boxes, each one opens that service's own page.
     var tiles = [['Window Tint', '', 'window-tint'], ['Ceramic Coating', '$699', 'ceramic-coating'], ['Full Detail', '$299', 'full-detail'], ['Interior Detail', '$199', 'interior-detail'],
                  ['Exterior Detail', '$149', 'exterior-detail'], ['Wash & Wax', '$199', 'wash-and-wax'], ['Aircraft Detailing', '', 'aircraft-detailing'], ['Boat Detailing', '', 'boat-detailing']];
-    var list = document.createElement('div'); list.className = 'plist';
-    list.innerHTML = tiles.map(function (t) {
+    return tiles.map(function (t) {
       return '<a class="ptile" href="' + t[2] + '"><span class="n">' + t[0].replace('&', '&amp;') + '<em>Tap to see service</em></span>' +
         (t[1] ? '<small>Starting at</small><b>' + t[1] + '</b>' : '<small>Pricing</small><b class="call">Call for pricing</b>') + '<i>See details</i></a>';
     }).join('');
-    card.parentNode.insertBefore(list, tabs);
+};
+window.initPricing = function () {
+    var slugs = ['tint', 'ceramic', 'full', 'interior', 'exterior', 'wax', 'boats-aircraft'];
+    var quoteHref = document.getElementById('quote') ? '#quote' : '/#quote';
+    var tabs = document.getElementById('ptabs'), card = document.getElementById('pcard');
+    tabs.innerHTML = PACKAGES.map(function (p, i) { return '<button type="button" role="tab" data-i="' + i + '">' + p.name + '</button>'; }).join('');
+    function show(i) {
+      var p = PACKAGES[i];
+      [].forEach.call(tabs.children, function (b, n) { b.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
+      card.innerHTML = packageHTML(p);
+      card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+    }
+    // The phone price boxes are already in the page (tools/prerender.js); build them only if they are missing.
+    if (!card.parentNode.querySelector('.plist')) {
+      var list = document.createElement('div'); list.className = 'plist'; list.innerHTML = priceTilesHTML();
+      card.parentNode.insertBefore(list, tabs);
+    }
     tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(+b.dataset.i); });
     var start = slugs.indexOf(location.hash.slice(1));
     show(start < 0 ? 2 : start);
@@ -187,37 +195,44 @@ window.renderArea = function (tag, title) {
 
 // Job photos for the Our Work page. Only Brandon's own photos; plates and tail numbers are already blurred in these files.
 window.WORK = [
-  { img: 'img/hero-a1.jpg', alt: 'Black Ferrari in a driveway after a detail', cap: 'Full detail', wide: true },
-  { img: 'img/svc-ceramic2.jpg', alt: 'Black hot rod after a ceramic coating', cap: 'Ceramic coating' },
-  { img: 'img/svc-full2.jpg', alt: 'Matte black Tesla after a full detail', cap: 'Full detail' },
-  { img: 'img/svc-interior.jpg', alt: 'Clean cream leather interior', cap: 'Interior detail' },
-  { img: 'img/svc-exterior2.jpg', alt: 'White Range Rover after an exterior detail', cap: 'Exterior detail' },
-  { img: 'img/svc-wax2.jpg', alt: 'White Ford truck after a wash and wax', cap: 'Wash and wax' },
-  { img: 'img/svc-aircraft2.jpg', alt: 'Beechcraft airplane after a detail', cap: 'Aircraft' },
-  { img: 'img/svc-boat.jpg', alt: 'Centurion boat on a trailer after a detail', cap: 'Boat' },
-  { img: 'img/work-hotrod-side.jpg', alt: 'Black 1932 hot rod from the side', cap: 'Hot rod', wide: true },
-  { img: 'img/work-moto-black.jpg', alt: 'Black Harley-Davidson after a detail', cap: 'Harley-Davidson' },
-  { img: 'img/work-int-mercedes.jpg', alt: 'Clean white Mercedes interior', cap: 'Mercedes interior' },
-  { img: 'img/work-trx.jpg', alt: 'Black RAM TRX after a detail', cap: 'RAM TRX' },
-  { img: 'img/work-ferrari-rear.jpg', alt: 'Back of the black Ferrari', cap: 'Ferrari' },
-  { img: 'img/work-semi2.jpg', alt: 'Dark blue semi truck after a detail', cap: 'Semi truck', wide: true },
-  { img: 'img/work-jeep-white.jpg', alt: 'White lifted Jeep after a detail', cap: 'Jeep' },
-  { img: 'img/work-int-rangerover.jpg', alt: 'Clean tan Range Rover interior', cap: 'Range Rover interior' },
-  { img: 'img/work-plane-hangar.jpg', alt: 'Beechcraft in a hangar after a detail', cap: 'Aircraft', wide: true },
-  { img: 'img/work-gmc-black.jpg', alt: 'Black GMC truck after a detail', cap: 'GMC' },
-  { img: 'img/work-moto-grey.jpg', alt: 'Grey Harley-Davidson after a detail', cap: 'Harley-Davidson' },
-  { img: 'img/work-superduty.jpg', alt: 'Silver Ford Super Duty after a detail', cap: 'Super Duty' },
-  { img: 'img/work-jeep.jpg', alt: 'Black Jeep Wrangler after a detail', cap: 'Jeep' },
-  { img: 'img/work-rangerover-black.jpg', alt: 'Black Range Rover after a detail', cap: 'Range Rover' },
-  { img: 'img/work-trailer-before.jpg', alt: 'Trailer floor before cleaning', cap: 'Before' },
-  { img: 'img/work-trailer-after.jpg', alt: 'Trailer floor after cleaning', cap: 'After' },
-  { img: 'img/work-gmc-white.jpg', alt: 'White GMC truck after a detail', cap: 'GMC' },
-  { img: 'img/work-mercedes-front.jpg', alt: 'White Mercedes after a detail', cap: 'Mercedes' },
-  { img: 'img/work-airstream.jpg', alt: 'Airstream camper after a detail', cap: 'Airstream' },
-  { img: 'img/work-horse-trailer.jpg', alt: 'Horse trailer after a detail', cap: 'Horse trailer', wide: true },
-  { img: 'img/work-tesla-white.jpg', alt: 'White Tesla after a detail', cap: 'Tesla' },
-  { img: 'img/work-int-gmc.jpg', alt: 'Clean GMC truck interior', cap: 'GMC interior' },
-  { img: 'img/work-hotrod-front.jpg', alt: 'Front of the hot rod', cap: 'Hot rod' },
-  { img: 'img/work-mercedes.jpg', alt: 'White Mercedes sedan after a detail', cap: 'Mercedes' },
-  { img: 'img/work-int-expedition.jpg', alt: 'Clean cream back seats', cap: 'Interior' }
+  { img: 'img/hero-a1.webp', alt: 'Black Ferrari in a driveway after a detail', cap: 'Full detail', wide: true },
+  { img: 'img/svc-ceramic2.webp', alt: 'Black hot rod after a ceramic coating', cap: 'Ceramic coating' },
+  { img: 'img/svc-full2.webp', alt: 'Matte black Tesla after a full detail', cap: 'Full detail' },
+  { img: 'img/svc-interior.webp', alt: 'Clean cream leather interior', cap: 'Interior detail' },
+  { img: 'img/svc-exterior2.webp', alt: 'White Range Rover after an exterior detail', cap: 'Exterior detail' },
+  { img: 'img/svc-wax2.webp', alt: 'White Ford truck after a wash and wax', cap: 'Wash and wax' },
+  { img: 'img/svc-aircraft2.webp', alt: 'Beechcraft airplane after a detail', cap: 'Aircraft' },
+  { img: 'img/svc-boat.webp', alt: 'Centurion boat on a trailer after a detail', cap: 'Boat' },
+  { img: 'img/work-hotrod-side.webp', alt: 'Black 1932 hot rod from the side', cap: 'Hot rod', wide: true },
+  { img: 'img/work-moto-black.webp', alt: 'Black Harley-Davidson after a detail', cap: 'Harley-Davidson' },
+  { img: 'img/work-int-mercedes.webp', alt: 'Clean white Mercedes interior', cap: 'Mercedes interior' },
+  { img: 'img/work-trx.webp', alt: 'Black RAM TRX after a detail', cap: 'RAM TRX' },
+  { img: 'img/work-ferrari-rear.webp', alt: 'Back of the black Ferrari', cap: 'Ferrari' },
+  { img: 'img/work-semi2.webp', alt: 'Dark blue semi truck after a detail', cap: 'Semi truck', wide: true },
+  { img: 'img/work-jeep-white.webp', alt: 'White lifted Jeep after a detail', cap: 'Jeep' },
+  { img: 'img/work-int-rangerover.webp', alt: 'Clean tan Range Rover interior', cap: 'Range Rover interior' },
+  { img: 'img/work-plane-hangar.webp', alt: 'Beechcraft in a hangar after a detail', cap: 'Aircraft', wide: true },
+  { img: 'img/work-gmc-black.webp', alt: 'Black GMC truck after a detail', cap: 'GMC' },
+  { img: 'img/work-moto-grey.webp', alt: 'Grey Harley-Davidson after a detail', cap: 'Harley-Davidson' },
+  { img: 'img/work-superduty.webp', alt: 'Silver Ford Super Duty after a detail', cap: 'Super Duty' },
+  { img: 'img/work-jeep.webp', alt: 'Black Jeep Wrangler after a detail', cap: 'Jeep' },
+  { img: 'img/work-rangerover-black.webp', alt: 'Black Range Rover after a detail', cap: 'Range Rover' },
+  { img: 'img/work-trailer-before.webp', alt: 'Trailer floor before cleaning', cap: 'Before' },
+  { img: 'img/work-trailer-after.webp', alt: 'Trailer floor after cleaning', cap: 'After' },
+  { img: 'img/work-gmc-white.webp', alt: 'White GMC truck after a detail', cap: 'GMC' },
+  { img: 'img/work-mercedes-front.webp', alt: 'White Mercedes after a detail', cap: 'Mercedes' },
+  { img: 'img/work-airstream.webp', alt: 'Airstream camper after a detail', cap: 'Airstream' },
+  { img: 'img/work-horse-trailer.webp', alt: 'Horse trailer after a detail', cap: 'Horse trailer', wide: true },
+  { img: 'img/work-tesla-white.webp', alt: 'White Tesla after a detail', cap: 'Tesla' },
+  { img: 'img/work-int-gmc.webp', alt: 'Clean GMC truck interior', cap: 'GMC interior' },
+  { img: 'img/work-hotrod-front.webp', alt: 'Front of the hot rod', cap: 'Hot rod' },
+  { img: 'img/work-mercedes.webp', alt: 'White Mercedes sedan after a detail', cap: 'Mercedes' },
+  { img: 'img/work-int-expedition.webp', alt: 'Clean cream back seats', cap: 'Interior' }
 ];
+
+window.workHTML = function () {
+  return WORK.map(function (w) { return '<figure' + (w.wide ? ' class="wide"' : '') + '><img src="' + w.img + '" alt="' + w.alt + '" loading="lazy"></figure>'; }).join('');
+};
+window.reviewsHTML = function () {
+  return REVIEWS.map(function (r) { return '<article class="rev"><div class="stars" aria-hidden="true">★★★★★</div><p>' + r.text + '</p><footer>' + r.name + '<small>Google review</small></footer></article>'; }).join('');
+};
