@@ -1,7 +1,7 @@
 // Service cards. Tint first (live since 2026-12-10), paint protection film is the only "coming soon". Order: what Brandon wants most first, "coming soon" last.
 window.SERVICES = [
   { name: 'Window Tint',        line: 'Done at our shop. Call for pricing.',                        img: '', href: 'window-tint' },
-  { name: 'Ceramic Coating',    line: 'Long-lasting paint protection and a deep gloss.',            img: 'img/svc-ceramic2.webp', href: 'ceramic-coating' },
+  { name: 'Ceramic Coating',    line: 'Long-lasting paint protection from a System X certified installer.',            img: 'img/svc-ceramic2.webp', href: 'ceramic-coating' },
   { name: 'Full Detail',        line: 'Inside and out, top to bottom.',                             img: 'img/svc-full2.webp', href: 'full-detail' },
   { name: 'Interior Detail',    line: 'Deep clean for seats, carpets and every hard-to-reach spot.', img: 'img/svc-interior.webp', href: 'interior-detail' },
   { name: 'Exterior Detail',    line: 'Foam pre-wash, hand wash, wheels and a ceramic sealant.',            img: 'img/svc-exterior2.webp', href: 'exterior-detail' },
@@ -67,7 +67,7 @@ window.renderChrome = function (current) {
     '<button class="toggle" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button></header>';
   document.getElementById('chrome-foot').outerHTML =
     '<footer class="foot"><div class="wrap"><div><a class="brand" href="/"><img src="img/logo.svg" alt="Top Notch Tint &amp; Detailing" width="464" height="212"></a>' +
-    '<p class="blurb">Window tint and mobile detailing in Chico, CA and the towns around it. Licensed and insured.</p></div>' +
+    '<p class="blurb">Window tint and mobile detailing in Chico, CA and the towns around it. Licensed and insured. System X certified installer.</p></div>' +
     '<div><h4>Services</h4><ul>' + window.SERVICES.filter(function (s) { return !s.soon; }).map(function (s) { return '<li><a href="' + (s.href || 'services') + '">' + s.name + '</a></li>'; }).join('') + '</ul></div>' +
     '<div><h4>Contact</h4><ul><li><a href="tel:+15305200070">(530) 520-0070</a></li><li><a href="sms:+15305200070">Text us</a></li><li><a href="mailto:topnotchdetailing2024@gmail.com">Email us</a></li><li><a data-book href="https://book.housecallpro.com/book/Top-Notch-Tint--Detailing/06d90005c1b14ed7a25771aea8e80416?v2=true">Request an appointment</a></li><li><a href="https://www.facebook.com/profile.php?id=61556677089427" target="_blank" rel="noopener">Facebook</a></li></ul></div>' +
     '<div><h4>Hours</h4><ul><li>Monday to Friday</li><li>8 am to 4 pm</li></ul><h4 class="h-shop">Shop</h4><ul><li><a href="https://maps.app.goo.gl/XoSMFdUsTJ5Dq4W46" target="_blank" rel="noopener">8076 Co Rd 43<br>Glenn, CA 95943</a></li></ul></div></div>' +
