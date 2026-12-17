@@ -359,6 +359,10 @@ form.qform { background: linear-gradient(160deg, #2b2c30 0, #232427 60%); border
   .facts div { padding: 16px 14px; }
   .facts div:nth-child(odd) { border-left: 0; padding-left: 0; }
   .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  /* phones: small enough that every fact title stays on one line */
+  .facts div { padding: 11px 0 11px 14px; font-size: 12px; }
+  .facts strong { font-size: clamp(9.5px, 3vw, 13px); margin-bottom: 3px; white-space: nowrap; }
+  .ourwork { font-size: 9.5px; }
   .services-head { flex-direction: column; align-items: flex-start; }
   .pricing { margin: 0; }
   .tabs { margin-right: calc(var(--pad) * -1); padding-right: var(--pad); }
