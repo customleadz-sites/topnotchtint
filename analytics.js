@@ -3,11 +3,19 @@
 (function () {
   var ID = 'G-1MT94DD6M9';
   if (!/(^|\.)topnotchtintanddetailing\.com$/.test(location.hostname)) return;
+  // Google Ads (account 862-030-8033): the thank you page counts as an "Appointment form" lead. Google only credits it
+  // to people who clicked an ad first, and counts one per ad click, so website visitors and refreshes never inflate it.
+  var AW = 'AW-16457638624', AW_FORM = AW + '/JwanCOKWsdAdEODFzqc9';
   var thanks = /^\/thank-you/.test(location.pathname);
-  if (thanks && window.top !== window.self) return; // inside the booking window: the full page reloads and counts instead
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
+  if (thanks) { gtag('config', AW); gtag('event', 'conversion', { send_to: AW_FORM }); }
+  if (thanks && window.top !== window.self) {
+    // inside the booking window: the full page normally reloads and Analytics counts there. The Ads lead is sent here too in case the reload is blocked.
+    var a = document.createElement('script'); a.async = true; a.src = 'https://www.googletagmanager.com/gtag/js?id=' + AW; document.head.appendChild(a);
+    return;
+  }
   gtag('config', ID);
   var s = document.createElement('script'); s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
