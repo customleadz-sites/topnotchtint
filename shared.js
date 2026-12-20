@@ -1,6 +1,6 @@
 // Service cards. Tint first (live since 2026-12-10), paint protection film is the only "coming soon". Order: what Brandon wants most first, "coming soon" last.
 window.SERVICES = [
-  { name: 'Window Tint',        line: 'Done at our shop. Call for pricing.',                        img: '', href: 'window-tint' },
+  { name: 'Window Tint',        line: 'Done at our shop. Call for pricing.',                        img: 'img/svc-tint2-card.webp', href: 'window-tint' },
   { name: 'Ceramic Coating',    line: 'Long-lasting paint protection from a System X certified installer.',            img: 'img/svc-ceramic2.webp', href: 'ceramic-coating' },
   { name: 'Full Detail',        line: 'Inside and out, top to bottom.',                             img: 'img/svc-full2.webp', href: 'full-detail' },
   { name: 'Interior Detail',    line: 'Deep clean for seats, carpets and every hard-to-reach spot.', img: 'img/svc-interior.webp', href: 'interior-detail' },
@@ -114,7 +114,7 @@ window.initPage = function () {
 
 // Pricing card with tabs. Used on the home page and the pricing page. pricing#ceramic (etc.) opens on that tab.
 window.PACKAGES = [
-    { name: 'Window Tint', quote: true, img: '',
+    { name: 'Window Tint', quote: true, img: 'img/svc-tint2.webp',
       lead: 'Window tint is done at our shop. Call or text with your vehicle and we will give you a price.',
       fine: 'Tint is priced by vehicle. Our shop is at 8076 Co Rd 43, Glenn.',
       groups: [['', ['Cars, trucks and SUVs', 'Done at our shop', 'Price by phone or text']]] },
