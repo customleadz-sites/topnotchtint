@@ -236,8 +236,8 @@ h1 b { font-weight: 600; }
   .detail .wrap { grid-template-columns: 1fr; }
   .detail .cta { flex-direction: column; align-items: stretch; margin-top: 0; }
 }
-.tint-shot { aspect-ratio: 5 / 4; overflow: hidden; background: var(--grey-deep); clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%); }
-.tint-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; filter: saturate(.72) brightness(.9); }
+.tint-shot { aspect-ratio: 1320 / 977; overflow: hidden; background: var(--grey-deep); clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%); }
+.tint-shot img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72) brightness(.9); }
 .new { display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; background: var(--red); color: #fff; padding: 6px 12px 6px 14px; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); margin-left: 14px; vertical-align: middle; }
 
 /* ---------- recent work ---------- */
@@ -686,3 +686,10 @@ form.qform { background: linear-gradient(160deg, #2b2c30 0, #232427 60%); border
 .bookcard .btn { width: 100%; }
 .pside .btn-ghost { margin-top: 10px; }
 .bookcard .btn + .btn { margin-top: 10px; }
+
+/* a service page photo that must show whole (the tinted Tesla fills the frame side to side): the box takes the photo's own shape instead of stretching */
+.shot.fit { aspect-ratio: 1320 / 977; }
+@media (min-width: 901px) {
+  .shero .shot-wrap:has(.fit) { flex: 1 1 auto; align-self: flex-start; grid-template-rows: auto auto; }
+  .shero .shot.fit { aspect-ratio: 1320 / 977; align-self: start; }
+}

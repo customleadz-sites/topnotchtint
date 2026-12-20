@@ -114,7 +114,7 @@ window.initPage = function () {
 
 // Pricing card with tabs. Used on the home page and the pricing page. pricing#ceramic (etc.) opens on that tab.
 window.PACKAGES = [
-    { name: 'Window Tint', quote: true, img: 'img/svc-tint2.webp',
+    { name: 'Window Tint', quote: true, img: 'img/svc-tint2.webp', pos: '50% 85%',
       lead: 'Window tint is done at our shop. Call or text with your vehicle and we will give you a price.',
       fine: 'Tint is priced by vehicle. Our shop is at 8076 Co Rd 43, Glenn.',
       groups: [['', ['Cars, trucks and SUVs', 'Done at our shop', 'Price by phone or text']]] },
@@ -155,7 +155,7 @@ window.packageHTML = function (p) {
           return '<div>' + (g[0] ? '<h4>' + g[0] + '</h4>' : '') + '<ul>' + g[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
         }).join('') + '</div></div>' +
         '<div class="pside"><div class="price">' + (p.quote ? '<small>Pricing</small><b class="call">Call for pricing</b>' : '<small>' + (p.label || 'Starting at') + '</small><b>' + p.price + '</b>') + '</div>' +
-        (p.img ? '<div class="pshot"><img src="' + p.img + '" alt="' + p.name.replace(/&/g, '&amp;') + ' by Top Notch in Chico, CA"></div>' : '<div class="pshot slot"></div>') +
+        (p.img ? '<div class="pshot"><img src="' + p.img + '"' + (p.pos ? ' style="object-position: ' + p.pos + '"' : '') + ' alt="' + p.name.replace(/&/g, '&amp;') + ' by Top Notch in Chico, CA"></div>' : '<div class="pshot slot"></div>') +
         '<a class="btn btn-red" href="tel:+15305200070">Call (530) 520-0070</a>' + '<a class="btn btn-ghost" data-book href="https://book.housecallpro.com/book/Top-Notch-Tint--Detailing/06d90005c1b14ed7a25771aea8e80416?v2=true">Request an Appointment</a>' + '<p class="fine">' + p.fine + '</p></div>');
 };
 window.priceTilesHTML = function () {
