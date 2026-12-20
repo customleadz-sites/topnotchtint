@@ -1,6 +1,6 @@
 // Service cards. Tint first (live since 2026-12-10), paint protection film is the only "coming soon". Order: what Brandon wants most first, "coming soon" last.
 window.SERVICES = [
-  { name: 'Window Tint',        line: 'Done at our shop. Call for pricing.',                        img: 'img/svc-tint2-card.webp', href: 'window-tint' },
+  { name: 'Window Tint',        line: 'Done at our shop. Call for pricing.',                        img: 'img/svc-tint2-card.webp', pos: '50% 80%', href: 'window-tint' },
   { name: 'Ceramic Coating',    line: 'Long-lasting paint protection from a System X certified installer.',            img: 'img/svc-ceramic2.webp', href: 'ceramic-coating' },
   { name: 'Full Detail',        line: 'Inside and out, top to bottom.',                             img: 'img/svc-full2.webp', href: 'full-detail' },
   { name: 'Interior Detail',    line: 'Deep clean for seats, carpets and every hard-to-reach spot.', img: 'img/svc-interior.webp', href: 'interior-detail' },
@@ -43,7 +43,7 @@ window.buildSlider = function (trackSel, render) {
 window.cardHTML = function (s) {
   var cls = 'card' + (s.img ? '' : ' empty') + (s.soon ? ' soon' : '');
   return '<a href="' + (s.href || 'pricing') + '" data-card class="' + cls + '">' +
-    (s.img ? '<img src="' + s.img + '" alt="' + s.name.replace(/&/g, '&amp;') + ' by Top Notch in Chico, CA" loading="lazy">' : '') +
+    (s.img ? '<img src="' + s.img + '"' + (s.pos ? ' style="object-position: ' + s.pos + '"' : '') + ' alt="' + s.name.replace(/&/g, '&amp;') + ' by Top Notch in Chico, CA" loading="lazy">' : '') +
     (s.soon ? '<span class="badge">Coming soon</span>' : '') +
     '<h3>' + s.name + '</h3><p>' + s.line + '</p><span class="rule"></span></a>';
 };
